@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>风之痕迹 · 新人入坑 Wiki 指南</title>
+<meta name="description" content="风之痕迹新人向入坑指南：武器盘、魔物召唤石、刻印、宝石、古战场与成长路线，一份写给新人的完整 Wiki。">
+<meta name="theme-color" content="#f2f7f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23148c78'/%3E%3Cpath d='M14 26h24a7 7 0 1 0-7-7M14 38h30a6 6 0 1 1-6 6M14 32h18' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .lang-link {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .lang-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+  @media (max-width: 440px) {
+    .lang-link { padding: 0 10px; font-size: 11px; }
+  }
+  @media (max-width: 340px) {
+    .lang-link { display: none; }
+    .brand-text strong { font-size: 14px; }
+  }
+  @media (min-width: 721px) {
+    .glossary-bar {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+    .glossary-bar .tabs { align-self: flex-start; }
+    .glossary-bar .search {
+      align-self: flex-end;
+      width: 320px;
+      min-width: 320px;
+    }
+  }
+  .table--links td:first-child { white-space: nowrap; }
+  .card-title-row { gap: 10px; }
+  .card-title-row h3 { font-size: 17px; }
+</style>
+<script>
+  (function () {
+    try {
+      var forced = new URLSearchParams(window.location.search).get('theme');
+      var saved = localStorage.getItem('windwiki-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = forced === 'light' || forced === 'dark' ? forced : saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#what">跳到正文</a>
+
+<!-- ===== SVG icon sprite ===== -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/><path d="M17.7 7.7A2.5 2.5 0 1 1 19.5 12H2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 3 8 9l4 12 4-12-4-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 3.5 20.5 9.5M19 4l1 1-9 9-2-2z"/><path d="m14 10-8 8-2 2 2 .5 2-2 8-8"/><path d="m5 15 4 4"/></symbol>
+  <symbol id="i-wing" viewBox="0 0 24 24"><path d="M3 12c5.5 0 9-2 12-6 2.5-2.5 4.5-2 6-1-1 5-4 9-8 11-3 1.5-6 1.5-10 1"/><path d="M7 15c2-3 5-5 9-6"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-7 0-4.5-3.5-7.5-7-12-3.5 4.5-7 7.5-7 12 0 4.2 3 7 7 7z"/><path d="M12 22c1.8 0 3-1.4 3-3.2 0-2-1.5-3.3-3-5-1.5 1.7-3 3-3 5 0 1.8 1.2 3.2 3 3.2z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6z"/><path d="m11 7-7 7 3 3 7-7"/><path d="m3 21 3-3"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1L13 19.1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-tower" viewBox="0 0 24 24"><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5M9 10h6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M6 16V9a4 4 0 0 1 4-4h5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+</svg>
+
+<div class="progress-track" aria-hidden="true"><div class="progress-track__bar" id="progressBar"></div></div>
+
+<!-- ===== Header ===== -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#begin" aria-label="风之痕迹 Wiki 首页">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></span>
+      <span class="brand-text"><strong>风之痕迹</strong><em>Starter Wiki</em></span>
+    </a>
+
+    <nav class="primary-nav" aria-label="主导航">
+      <a href="#what">游戏介绍</a>
+      <a href="#terms">黑话术语</a>
+      <a href="#grid">武器盘</a>
+      <a href="#daily">日常</a>
+      <a href="#guildwar">古战场</a>
+      <a href="#roadmap">成长路线</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="lang-link" href="wind-traces-en.html" hreflang="en" aria-label="Switch to English version">English</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色模式" title="切换主题">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="icon-btn" id="menuToggle" type="button" aria-label="打开目录" aria-controls="drawer" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="begin">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="pulse" aria-hidden="true"></span>2026 年 10 月 · 最新 Meta</p>
+        <h1 class="hero-title">风之痕迹</h1>
+        <p class="hero-sub">新人入坑<span class="slash">/</span>Wiki 指南</p>
+        <p class="hero-lead">从零开始，读懂这款 GBF-like 重度农活手游。武器盘、召唤石、刻印、古战场与成长节奏——一份写给新人的完整路线图。</p>
+
+        <div class="hero-cta">
+          <a class="btn btn--primary" href="#what">开始阅读<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn btn--ghost" href="#terms">术语速查<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></a>
+        </div>
+
+        <ul class="hero-facts">
+          <li><strong>14</strong><span>章节</span></li>
+          <li><strong>6</strong><span>元素属性</span></li>
+          <li><strong>10</strong><span>武器盘格</span></li>
+          <li><strong>200</strong><span>抽保底</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="hero-art" viewBox="0 0 420 420" role="presentation">
+          <defs>
+            <linearGradient id="gWind" x1="52" y1="64" x2="372" y2="368" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#2fae90"/>
+              <stop offset="0.55" stop-color="#3f9ec9"/>
+              <stop offset="1" stop-color="#5f8fe0"/>
+            </linearGradient>
+            <radialGradient id="gGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#45bfa5" stop-opacity="0.30"/>
+              <stop offset="0.65" stop-color="#45bfa5" stop-opacity="0.07"/>
+              <stop offset="1" stop-color="#45bfa5" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <circle cx="210" cy="210" r="205" fill="url(#gGlow)"/>
+
+          <g fill="none" stroke="url(#gWind)">
+            <circle cx="210" cy="210" r="176" stroke-opacity="0.22" stroke-dasharray="2 9"/>
+            <circle cx="210" cy="210" r="138" stroke-opacity="0.14"/>
+            <circle cx="210" cy="210" r="96" stroke-opacity="0.28" stroke-dasharray="1 6"/>
+          </g>
+
+          <text class="watermark" x="210" y="264" text-anchor="middle">風</text>
+
+          <g class="wind-swirls" fill="none" stroke="url(#gWind)" stroke-linecap="round">
+            <path d="M64 246c46-44 96-58 146-44 48 13 76 48 146 20" stroke-width="1.7"/>
+            <path d="M84 292c40-26 84-32 120-16 40 18 66 8 118-14" stroke-width="1.4" opacity="0.8"/>
+            <path d="M98 194c44-24 92-26 132-4 30 16 52 18 88 6" stroke-width="1.2" opacity="0.65"/>
+          </g>
+
+          <g class="orbit-spin">
+            <circle class="orbit-dot" cx="210" cy="34" r="4.5"/>
+            <circle class="orbit-halo" cx="210" cy="34" r="9.5"/>
+            <circle class="orbit-dot orbit-dot--blue" cx="362.4" cy="122" r="3.5"/>
+            <circle class="orbit-dot" cx="362.4" cy="298" r="3.5"/>
+            <circle class="orbit-dot orbit-dot--blue" cx="210" cy="386" r="3"/>
+            <circle class="orbit-dot" cx="57.6" cy="298" r="3.5"/>
+            <circle class="orbit-dot orbit-dot--blue" cx="57.6" cy="122" r="3"/>
+          </g>
+
+          <g class="orbit-spin orbit-spin--reverse">
+            <circle class="orbit-dot" cx="210" cy="72" r="3"/>
+            <circle class="orbit-dot orbit-dot--blue" cx="329.5" cy="279" r="4.5"/>
+            <circle class="orbit-halo" cx="329.5" cy="279" r="9.5"/>
+            <circle class="orbit-dot" cx="90.5" cy="279" r="3"/>
+          </g>
+
+          <circle cx="210" cy="210" r="4.5" fill="url(#gWind)"/>
+        </svg>
+
+        <span class="hero-float hero-float--a"><span class="dot" aria-hidden="true"></span>10 格武器盘</span>
+        <span class="hero-float hero-float--b"><span class="dot dot--blue" aria-hidden="true"></span>200 抽保底</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Body ===== -->
+  <div class="layout">
+
+    <!-- Sidebar TOC -->
+    <aside class="sidebar" aria-label="章节目录">
+      <div class="toc-card">
+        <div class="toc-head"><span>目录</span><span class="toc-count">14</span></div>
+        <nav class="toc">
+          <a href="#begin" data-toc><span class="num">00</span><span>首页</span></a>
+          <a href="#what" data-toc><span class="num">01</span><span>游戏是什么</span></a>
+          <a href="#terms" data-toc><span class="num">02</span><span>黑话术语词典</span></a>
+          <a href="#grid" data-toc><span class="num">03</span><span>武器盘基础</span></a>
+          <a href="#summon" data-toc><span class="num">04</span><span>魔物 / 召唤石</span></a>
+          <a href="#start" data-toc><span class="num">05</span><span>开局属性选择</span></a>
+          <a href="#resource" data-toc><span class="num">06</span><span>重要资源</span></a>
+          <a href="#imprint" data-toc><span class="num">07</span><span>刻印系统</span></a>
+          <a href="#gem" data-toc><span class="num">08</span><span>宝石系统</span></a>
+          <a href="#daily" data-toc><span class="num">09</span><span>日常必做</span></a>
+          <a href="#guildwar" data-toc><span class="num">10</span><span>古战场完全指南</span></a>
+          <a href="#endgame" data-toc><span class="num">11</span><span>高难与爬塔</span></a>
+          <a href="#pay" data-toc><span class="num">12</span><span>氪金建议</span></a>
+          <a href="#roadmap" data-toc><span class="num">13</span><span>成长路线</span></a>
+          <a href="#thanks" data-toc><span class="num">14</span><span>致谢</span></a>
+        </nav>
+        <div class="toc-foot">
+          <strong>风之痕迹 · 新人向</strong>
+          最后更新 2026-10-12<br>
+          阅读时长 <span id="readTime">约 12 分钟</span>
+        </div>
+      </div>
+    </aside>
+
+    <article class="content">
+
+      <!-- 01 -->
+      <section id="what">
+        <header class="section-head">
+          <p class="eyebrow"><span>01</span><span class="label">OVERVIEW · 基础认知</span></p>
+          <h2>游戏是什么<a class="heading-anchor" href="#what" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>风之痕迹是一款 <strong>GBF-like</strong> 的二次元重度农（farm）手游。核心玩法是：</p>
+
+        <div class="flow" aria-label="核心玩法循环">
+          <div class="flow-step"><span class="idx">01</span><span>刷副本获取武器素材</span></div>
+          <span class="flow-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          <div class="flow-step"><span class="idx">02</span><span>做更好更多的武器盘（10 格）</span></div>
+          <span class="flow-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          <div class="flow-step"><span class="idx">03</span><span>刷更高级的副本</span></div>
+        </div>
+
+        <h3>核心特色</h3>
+        <div class="card-grid">
+          <div class="card feature">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></span>
+            <div>
+              <h3>6 种元素属性</h3>
+              <div class="elements">
+                <span class="el el--wind">风</span>
+                <span class="el el--earth">土</span>
+                <span class="el el--water">水</span>
+                <span class="el el--fire">火</span>
+                <span class="el el--light">光</span>
+                <span class="el el--dark">暗</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card feature">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>
+            <div>
+              <h3>武器盘系统</h3>
+              <p>1 格主手 + 9 格副手，共同决定输出上限。</p>
+            </div>
+          </div>
+
+          <div class="card feature">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+            <div>
+              <h3>魔物 / 召唤石系统</h3>
+              <p>1 格主召魔物 + 4 格副召魔物 + 1 格助战。</p>
+            </div>
+          </div>
+
+          <div class="card feature">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-gem"/></svg></span>
+            <div>
+              <h3>宝石系统</h3>
+              <p>提升角色各方面数值。</p>
+            </div>
+          </div>
+
+          <div class="card feature">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <div>
+              <h3>古战场 + 天人系统</h3>
+              <p>大型团队 PvE + 各属性免费顶级角色。</p>
+            </div>
+          </div>
+
+          <div class="card feature">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span>
+            <div>
+              <h3>官方默许脚本挂机</h3>
+              <p>点击辅助类，<strong class="danger">严禁加速外挂</strong>。</p>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="quote">
+          <p>这是一款大型重度农 game，需要大量时间挂机刷素材。群友 24 小时脚本挂机是常态。新手要有心理准备。</p>
+        </blockquote>
+      </section>
+
+      <!-- 02 -->
+      <section id="terms">
+        <header class="section-head">
+          <p class="eyebrow"><span>02</span><span class="label">GLOSSARY · 黑话速查</span></p>
+          <h2>常见黑话术语词典<a class="heading-anchor" href="#terms" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="glossary" data-glossary>
+          <div class="glossary-bar">
+            <div class="tabs" role="tablist" aria-label="术语分类">
+              <button class="tab is-active" id="tab-gear" type="button" role="tab" aria-selected="true" aria-controls="panel-gear" data-tab="gear">装备与养成<span class="tab-count" hidden></span></button>
+              <button class="tab" id="tab-battle" type="button" role="tab" aria-selected="false" aria-controls="panel-battle" data-tab="battle">战斗机制<span class="tab-count" hidden></span></button>
+              <button class="tab" id="tab-dungeon" type="button" role="tab" aria-selected="false" aria-controls="panel-dungeon" data-tab="dungeon">副本与多人<span class="tab-count" hidden></span></button>
+              <button class="tab" id="tab-gw" type="button" role="tab" aria-selected="false" aria-controls="panel-gw" data-tab="gw">古战场<span class="tab-count" hidden></span></button>
+              <button class="tab" id="tab-slang" type="button" role="tab" aria-selected="false" aria-controls="panel-slang" data-tab="slang">群内黑话<span class="tab-count" hidden></span></button>
+            </div>
+
+            <label class="search" for="glossSearch">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="glossSearch" type="search" placeholder="搜索术语，如「金月」" autocomplete="off" spellcheck="false">
+              <kbd>/</kbd>
+            </label>
+          </div>
+
+          <p class="search-status" id="glossStatus">共 <strong>50</strong> 条术语 · 按分类浏览，或直接输入关键词</p>
+
+          <div class="tab-panel is-active" id="panel-gear" role="tabpanel" aria-labelledby="tab-gear" data-panel="gear">
+            <div class="table-wrap table-wrap--glossary">
+              <div class="table-scroll">
+                <table class="table--term">
+                  <thead><tr><th scope="col">术语</th><th scope="col">含义</th></tr></thead>
+                  <tbody>
+                    <tr><td>农</td><td>farm，反复刷副本获取素材</td></tr>
+                    <tr><td>方阵</td><td>Magna 系列免费武器 / 盘子</td></tr>
+                    <tr><td>老王</td><td>Primal 系列氪金武器 / 盘子，根据盘子内石油武器数量 0-2 可以分别称作 low 王盘，老王盘，至尊盘</td></tr>
+                    <tr><td>lm、LM</td><td>有 limit 标识的限定武器，老王盘基石</td></tr>
+                    <tr><td>皇家神木枝 / 树枝</td><td>突破召唤石用，<strong>游戏中最稀缺资源</strong></td></tr>
+                    <tr><td>金月</td><td>抽卡兑换货币，<strong>唯一用途兑换石油武器</strong>（100 金月 = 1 石油）</td></tr>
+                    <tr><td>石油武器</td><td>在印章商店用金月兑换的强力武器，100 金月一把，<strong class="danger">兑换前请不要擅自决定，多问问群里大佬推荐</strong></td></tr>
+                    <tr><td>魂之黑钢 / 黑钢</td><td>突破 LM 武器用，稀有，和金砖类似但更不容易获取</td></tr>
+                    <tr><td>圣魂金锭 / 金砖</td><td>突破天人武器 / 法武 / 补星 lm 武器或其他你需要的武器用，古战场产出，猎金掉落</td></tr>
+                    <tr><td>黑洞</td><td>魔君诺维克（黑爷爷）掉落，终突武器 / 天人必需 / 职业武器制作</td></tr>
+                    <tr><td>刻印</td><td>角色装备系统，3 个位置，分主 / 副词条，后续会讲</td></tr>
+                    <tr><td>满破，终突</td><td>满破：魔物达到最大突破等级；终突：武器达到最大突破等级</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-empty" hidden>没有匹配的术语，换个关键词试试。</p>
+          </div>
+
+          <div class="tab-panel" id="panel-battle" role="tabpanel" aria-labelledby="tab-battle" data-panel="battle" hidden>
+            <div class="table-wrap table-wrap--glossary">
+              <div class="table-scroll">
+                <table class="table--term">
+                  <thead><tr><th scope="col">术语</th><th scope="col">含义</th></tr></thead>
+                  <tbody>
+                    <tr><td>奥义</td><td>角色大招</td></tr>
+                    <tr><td>技伤</td><td>技能伤害</td></tr>
+                    <tr><td>世界上限</td><td>游戏中单次伤害存在的最高上限</td></tr>
+                    <tr><td>全力 / 浑身</td><td>血量越多，伤害越高（血量低于 25% 时该效果直接失效）</td></tr>
+                    <tr><td>背水 / 绝境</td><td>血量越低，伤害越高</td></tr>
+                    <tr><td>DA / TA</td><td>二连击 / 三连击（连击仅对平 A 生效）</td></tr>
+                    <tr><td>key / 键</td><td>战斗中释放的技能次数，少键 = 快</td></tr>
+                    <tr><td>跑 t</td><td>持续跑回合</td></tr>
+                    <tr><td>轴</td><td>技能释放顺序</td></tr>
+                    <tr><td>弱体</td><td>debuff</td></tr>
+                    <tr><td>fa / 自动</td><td>全自动（Full Auto）</td></tr>
+                    <tr><td>关奥义</td><td>关闭自动奥义，只普攻 + 技能</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-empty" hidden>没有匹配的术语，换个关键词试试。</p>
+          </div>
+
+          <div class="tab-panel" id="panel-dungeon" role="tabpanel" aria-labelledby="tab-dungeon" data-panel="dungeon" hidden>
+            <div class="table-wrap table-wrap--glossary">
+              <div class="table-scroll">
+                <table class="table--term">
+                  <thead><tr><th scope="col">术语</th><th scope="col">含义</th></tr></thead>
+                  <tbody>
+                    <tr><td>动物园</td><td>王国灾厄系列 4 属方阵 BOSS</td></tr>
+                    <tr><td>岛主</td><td>始源巨兽系列 6 属方阵 BOSS</td></tr>
+                    <tr><td>属贵本</td><td>烛之造物系列 6 属方阵 BOSS</td></tr>
+                    <tr><td>老王本</td><td>神祝之翼系列 6 属 BOSS</td></tr>
+                    <tr><td>天使</td><td>女武神艾莉瑞尔，高难 BOSS，曾经的猎金本</td></tr>
+                    <tr><td>黑爷爷</td><td>魔君诺维克的幻影，高难 BOSS，掉落黑爷爷系列增幅武器及材料（包括黑洞）</td></tr>
+                    <tr><td>黑叔叔</td><td>恶魔康斯洛特，高难 BOSS，掉落黑叔叔系列增幅武器及材料</td></tr>
+                    <tr><td>烛母</td><td>孕星烛母，高难 BOSS，掉落烛母系列增幅武器及材料</td></tr>
+                    <tr><td>冥土 / 黑妹</td><td>无终冥土·俄耳浦斯，高难 BOSS，掉落冥土系列增幅武器及材料</td></tr>
+                    <tr><td>蹭车</td><td>加入别人房间打少量贡献蹭掉落</td></tr>
+                    <tr><td>修车</td><td>帮打不过的人收尾补伤害</td></tr>
+                    <tr><td>自发 / 发车</td><td>自己开房间</td></tr>
+                    <tr><td>野车 / 河道</td><td>战斗支援公开房间</td></tr>
+                    <tr><td>猎金</td><td>在各高难 BOSS 的通关每日开箱中极低概率获取金砖</td></tr>
+                    <tr><td>Racing</td><td>多人副本中竞争贡献排名</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-empty" hidden>没有匹配的术语，换个关键词试试。</p>
+          </div>
+
+          <div class="tab-panel" id="panel-gw" role="tabpanel" aria-labelledby="tab-gw" data-panel="gw" hidden>
+            <div class="table-wrap table-wrap--glossary">
+              <div class="table-scroll">
+                <table class="table--term">
+                  <thead><tr><th scope="col">术语</th><th scope="col">含义</th></tr></thead>
+                  <tbody>
+                    <tr><td>肉 / 果实</td><td>刷小怪获取，打深渊使徒的门票</td></tr>
+                    <tr><td>使徒</td><td>古战场的深渊使徒 BOSS（90 级使徒 / 95 级使徒 / 100 级使徒 / 150 级使徒 / 200 级使徒等）</td></tr>
+                    <tr><td>拉闸</td><td>每天开放战斗的时间段</td></tr>
+                    <tr><td>逃兵</td><td>古战场期间不刷积分每天只打一次肉一次使徒蹭奖励的人</td></tr>
+                    <tr><td>脚本哥</td><td>用脚本自动挂古战场的人</td></tr>
+                    <tr><td>一井</td><td>抽卡 200 抽保底（其实是 180 抽，第 10、50、100 抽会送共计 20 抽的票子）</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-empty" hidden>没有匹配的术语，换个关键词试试。</p>
+          </div>
+
+          <div class="tab-panel" id="panel-slang" role="tabpanel" aria-labelledby="tab-slang" data-panel="slang" hidden>
+            <div class="table-wrap table-wrap--glossary">
+              <div class="table-scroll">
+                <table class="table--term">
+                  <thead><tr><th scope="col">术语</th><th scope="col">含义</th></tr></thead>
+                  <tbody>
+                    <tr><td>区、蛆</td><td>群友自嘲 / 他嘲（“团友都是区 / 蛆”）</td></tr>
+                    <tr><td>奴性</td><td>自嘲玩风之痕迹上瘾，哼唧的奴隶罢了</td></tr>
+                    <tr><td>哼唧 / 豆包</td><td>对游戏 / 开发商运营的爱称</td></tr>
+                    <tr><td>闪电侠</td><td>开加速外挂（<strong class="danger">严禁，会封号</strong>）</td></tr>
+                    <tr><td>氪金母猪、母猪</td><td>自嘲或他嘲给游戏大量氪金的人</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-empty" hidden>没有匹配的术语，换个关键词试试。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section id="grid">
+        <header class="section-head">
+          <p class="eyebrow"><span>03</span><span class="label">WEAPON GRID · 武器盘</span></p>
+          <h2>武器盘基础<a class="heading-anchor" href="#grid" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>每个武器盘分为 1 个主武器和 9 个副武器，这十把武器被动效果均有效，差别仅在于<strong>主手武器的属性</strong>决定<strong>主角的属性</strong>，以及<strong>主手武器的奥义</strong>决定<strong>主角的奥义</strong>。</p>
+
+        <h3>方阵 vs 老王</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--center table--wide">
+              <thead><tr><th scope="col"></th><th scope="col">方阵盘</th><th scope="col">老王盘</th></tr></thead>
+              <tbody>
+                <tr><td><strong>投入</strong></td><td>免费 / 短期</td><td>氪金 / 长期</td></tr>
+                <tr><td><strong>武器来源</strong></td><td>副本掉落</td><td>限定卡池 + 树枝（皇家神木枝）突破</td></tr>
+                <tr><td><strong>推荐人群</strong></td><td>所有新手</td><td>一定氪度 + 明确规划</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>关键武器</h3>
+        <div class="card-grid card-grid--two">
+          <div class="card">
+            <div class="card-title-row">
+              <h3>法武</h3>
+              <span class="tag tag--gold">最高优先级</span>
+            </div>
+            <p class="card-sub">即神武 / 魔武</p>
+            <p>强度约等于两把 LM 限定武器，是金最有价值的投资之一。方阵玩家做方阵法武（即魔武），需根据队伍出伤类型，选择附魔方向。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3>六天翼武器</h3>
+              <span class="tag tag--accent">克属乘区</span>
+            </div>
+            <p class="card-sub">即天司武器 · 有利属性克制</p>
+            <p>克属独立乘区，对克制属性怪物伤害提升巨大。材料不复杂。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3>增幅类武器</h3>
+              <span class="tag">仅限一把</span>
+            </div>
+            <p class="card-sub">即黑叔叔 / 烛母 / 冥土武器</p>
+            <p>来源：恶魔康斯洛特 / 孕星烛母 / 无终冥土副本。所有增幅武器只能携带一把，无法同时携带两把，且烛母和冥土武器需根据队伍出伤类型，选择附魔方向。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3>神骸武器</h3>
+              <span class="tag tag--accent">法武上位</span>
+            </div>
+            <p class="card-sub">即龙武</p>
+            <p>通关神骸系列副本获取材料制作。法武的上位替代，法武与龙武只能携带一把，无法同时携带两把，且神骸武器需根据队伍出伤类型，选择附魔方向。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3>职业武器</h3>
+              <span class="tag">材料来自黑爷爷</span>
+            </div>
+            <p class="card-sub">二阶职业主手</p>
+            <p>主角各个二阶职业的主手武器。通过武器制作系统获取，材料来自黑爷爷。新手可躺，找群友大佬带飞。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3>石油武器</h3>
+              <span class="tag tag--gold">100 金月</span>
+            </div>
+            <p class="card-sub">金月唯一用途</p>
+            <p>通过金月印记兑换（100 金月 = 1 把石油武器）。金月是极稀缺资源，<strong>唯一用途就是兑换石油武器。不要用金月换钢或其他材料。</strong></p>
+          </div>
+        </div>
+
+        <div class="note">
+          <span class="note-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>
+          <div class="note-body"><strong>注意！！！</strong>法武 / 神骸武器 与 增幅类武器 的附魔不能为同种附魔，例如前者附魔技伤上限，后者不能附魔技伤上限，因为同种附魔在实际战斗中无法叠加！！！</div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section id="summon">
+        <header class="section-head">
+          <p class="eyebrow"><span>04</span><span class="label">SUMMONS · 召唤石</span></p>
+          <h2>魔物 / 召唤石<a class="heading-anchor" href="#summon" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>每队带 1 个主召魔物，4 个副召魔物，1 个助战魔物。主召和助战魔物影响属性加成，副召魔物提供技能效果。</p>
+
+        <div class="note">
+          <span class="note-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>
+          <div class="note-body"><strong>萌新须知！！！</strong>请在抽卡前关闭 SR 魔物自动分解！！！因为多数盘子都需要两只对应属性的满破 SR“双足飞龙”提供攻击力和减伤的覆盖。</div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--wide">
+              <thead><tr><th scope="col">重要魔物介绍</th><th scope="col">效果</th><th scope="col">获取</th></tr></thead>
+              <tbody>
+                <tr><td><strong>年兽</strong></td><td>重置全技能 CD（仅一次）</td><td>新春年兽卡池</td></tr>
+                <tr><td><strong>老王魔物</strong></td><td>对应“神”属性的加护魔物，属性增强核心</td><td>卡池 / 井票</td></tr>
+                <tr><td><strong>方阵魔物</strong></td><td>对应“魔”属性的加护魔物，属性增强核心</td><td>副本</td></tr>
+                <tr><td><strong>焚尽花、麒麟等爆发类魔物</strong></td><td>能为队伍提供短回合的大幅度伤害提升</td><td>限定卡池 / 卡池</td></tr>
+                <tr><td><strong>各属性大小龙</strong></td><td>对应属性攻击力加成和对应抵抗属性减伤</td><td>卡池</td></tr>
+                <tr><td><strong>古代塔魔物</strong></td><td>奥义 buff + 奥义少量充能提供回转，2026 年 4 月新出</td><td>古代塔材料，魔物制作</td></tr>
+                <tr><td><strong>属贵魔物</strong></td><td>对应属性的属贵魔物，主位被动提供高额属性攻击力加成</td><td>卡池 / 井</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section id="start">
+        <header class="section-head">
+          <p class="eyebrow"><span>05</span><span class="label">STARTER · 开局选择</span></p>
+          <h2>开局属性选择<a class="heading-anchor" href="#start" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>各属性方阵武器盘简单推荐，旨在帮助萌新选择自己喜欢的属性做第一个盘子。当然需要提醒的一点是，部分攻略时间都比较早，和如今版本有较大的差距，此处列出攻略仅用于帮助萌新过渡，后续跟进建议添加官方群、各大公会群自行询问群内大佬，或者在 B 站和 TapTap 积极寻找适合自己的攻略。</p>
+
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--wide">
+              <thead><tr><th scope="col">作者</th><th scope="col">平台</th><th scope="col">内容</th><th scope="col">链接</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>ここいじ</strong></td>
+                  <td>B 站</td>
+                  <td>新手始源系列基础四属性武器盘一图流攻略（无角色）</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/opus/1158231454299193351?spm_id_from=333.1387.0.0" target="_blank" rel="noopener noreferrer">点击直达<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>夜-____</strong></td>
+                  <td>B 站</td>
+                  <td>风之痕迹，土方烛母</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/video/BV1VFGX6TEKZ?spm_id_from=333.1387.collection.video_card.click" target="_blank" rel="noopener noreferrer">点击直达<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>夜-____</strong></td>
+                  <td>B 站</td>
+                  <td>风之痕迹，暗方单人 solo 难度 10 烛母盘</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/video/BV1pJah6kEYM/?spm_id_from=333.1387.upload.video_card.click" target="_blank" rel="noopener noreferrer">点击直达<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>夜-____</strong></td>
+                  <td>B 站</td>
+                  <td>风之痕迹，光方阵和光宇宙，冥土共斗轴</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/video/BV14Rtb6KER2/?spm_id_from=333.1387.upload.video_card.click" target="_blank" rel="noopener noreferrer">点击直达<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>夜-____</strong></td>
+                  <td>B 站</td>
+                  <td>风之痕迹新区，水魔剑，黑爷爷轴，没有夜子，就用露彻</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/video/BV1sSpZ6eEBd/?spm_id_from=333.1387.upload.video_card.click" target="_blank" rel="noopener noreferrer">点击直达<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section id="resource">
+        <header class="section-head">
+          <p class="eyebrow"><span>06</span><span class="label">RESOURCES · 重要资源</span></p>
+          <h2>重要资源（按稀缺程度排序）<a class="heading-anchor" href="#resource" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--wide table--resource">
+              <thead><tr><th scope="col">材料</th><th scope="col">别名</th><th scope="col">用途</th><th scope="col">稀有度</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>皇家神木枝</strong></td>
+                  <td>树枝</td>
+                  <td>魔物的突破替代道具</td>
+                  <td><span class="tag tag--danger">稀缺资源</span> 只建议用来突破核心召唤</td>
+                </tr>
+                <tr>
+                  <td><strong>闪烁印</strong></td>
+                  <td>金月</td>
+                  <td>兑换石油武器</td>
+                  <td>抽卡所得，唯一用途：兑换石油武器（100 金月 = 1 把）</td>
+                </tr>
+                <tr>
+                  <td><strong>魂之黑钢</strong></td>
+                  <td>黑钢</td>
+                  <td>武器的突破代替道具，与金砖不同的是，黑砖可以在合成界面兑换各个属性的属性砖，用于部分 lm 武器 6 星终突</td>
+                  <td>稀有，金砖类似但更不容易获取</td>
+                </tr>
+                <tr>
+                  <td><strong>圣魂金锭</strong></td>
+                  <td>金砖</td>
+                  <td>武器的突破代替道具</td>
+                  <td>古战场核心奖励、猎金低概率掉落</td>
+                </tr>
+                <tr>
+                  <td><strong>深渊之瞳</strong></td>
+                  <td>黑洞</td>
+                  <td>终突武器 / 天人素材 / 职业武器</td>
+                  <td>魔君诺维克（黑爷爷）掉落，消耗量巨大</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section id="imprint">
+        <header class="section-head">
+          <p class="eyebrow"><span>07</span><span class="label">IMPRINTS · 刻印</span></p>
+          <h2>刻印系统<a class="heading-anchor" href="#imprint" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>每个角色可装备 <strong>3 个刻印</strong>，大幅提升角色能力。</p>
+
+        <h3>刻印位置与主词条</h3>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-title-row">
+              <h3>攻击力 / 生命</h3>
+              <span class="tag tag--accent">1 号位</span>
+            </div>
+            <p>攻击或生命，综合来看生命不比攻击差。</p>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              <h3>属性 / 暴击 / 连击</h3>
+              <span class="tag tag--accent">2 号位</span>
+            </div>
+            <p>属性攻击力 / 暴击概率 / 二连击概率 / 三连击概率，缺什么补什么。</p>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              <h3>伤害上限</h3>
+              <span class="tag tag--accent">3 号位</span>
+            </div>
+            <p>技能伤害上限 / 普攻伤害上限 / 奥义伤害上限，根据队伍输出类型选择。</p>
+          </div>
+        </div>
+
+        <h3>副词条</h3>
+        <p>刻印的副词条中，<strong>“全伤害上限”</strong>断崖式领先其他所有副词条，是最重要的属性词条。</p>
+
+        <h3>副词条效果简单讲解</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--term">
+              <thead><tr><th scope="col">副词条</th><th scope="col">效果</th></tr></thead>
+              <tbody>
+                <tr><td><strong>全伤害上限</strong></td><td>伤害上限提升，断崖式领先其他词条</td></tr>
+                <tr><td><strong>全力</strong></td><td>血量越多，伤害越高</td></tr>
+                <tr><td><strong>逆境</strong></td><td>血量越低，伤害越低</td></tr>
+                <tr><td><strong>属性攻击力</strong></td><td>提升对应属性攻击力</td></tr>
+                <tr><td><strong>暴击概率</strong></td><td>提升暴击的概率</td></tr>
+                <tr><td><strong>二连击概率</strong></td><td>提升普攻二连击的概率</td></tr>
+                <tr><td><strong>三连击概率</strong></td><td>提升普攻三连击的概率</td></tr>
+                <tr><td><strong>弱体命中率</strong></td><td>提升施加弱体（debuff）成功的概率</td></tr>
+                <tr><td><strong>弱体抵抗</strong></td><td>提升抵抗敌方弱体（debuff）的概率</td></tr>
+                <tr><td><strong>治疗效果</strong></td><td>提升治疗技能的回血效果</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>获取方式</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--center table--wide">
+              <thead><tr><th scope="col">优先级</th><th scope="col">副本</th><th scope="col">说明</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1</strong></td><td>岛主副本</td><td>产出方阵刻印（“魔土、魔风”等刻印）</td></tr>
+                <tr><td><strong>2</strong></td><td>老王副本</td><td>产出老王刻印（“神火、神水”等刻印）</td></tr>
+                <tr><td><strong>3</strong></td><td>属贵副本</td><td>产出属贵刻印（“X 属性攻击力 +20% / 30%”等刻印）</td></tr>
+                <tr><td><strong>4</strong></td><td>黑爷爷副本</td><td>产出黑爷爷刻印</td></tr>
+                <tr><td><strong>5</strong></td><td>天使副本</td><td>产出天使刻印</td></tr>
+                <tr><td><strong>6</strong></td><td>烛母副本</td><td>产出烛母刻印</td></tr>
+                <tr><td><strong>7</strong></td><td>冥土副本</td><td>产出冥土刻印</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 -->
+      <section id="gem">
+        <header class="section-head">
+          <p class="eyebrow"><span>08</span><span class="label">GEMS · 宝石</span></p>
+          <h2>宝石系统<a class="heading-anchor" href="#gem" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>宝石系统</h3>
+            <p>风之痕迹中提升角色能力的核心系统之一。通过对 15 级以上的武器镶嵌宝石，玩家可以显著增强角色的属性和战斗能力。</p>
+          </div>
+          <div class="card">
+            <h3>获取方式</h3>
+            <p>通过魂石商店、灵魂结晶商店购买获得。</p>
+            <p>通过部分活动奖励获得。</p>
+          </div>
+        </div>
+
+        <h3>宝石类型</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--term">
+              <thead><tr><th scope="col">宝石类型</th><th scope="col">主要属性</th></tr></thead>
+              <tbody>
+                <tr><td>攻击宝石</td><td>提升角色的攻击力（固定数值）</td></tr>
+                <tr><td>防御宝石</td><td>提升角色的防御力（百分比）</td></tr>
+                <tr><td>生命宝石</td><td>提升角色的生命值（固定数值）</td></tr>
+                <tr><td>暴击宝石</td><td>提升角色的暴击率（百分比）</td></tr>
+                <tr><td>暴击伤害宝石</td><td>提升角色的暴击伤害（百分比）</td></tr>
+                <tr><td>全力宝石</td><td>提升角色的全力效果（百分比）</td></tr>
+                <tr><td>逆境宝石</td><td>提升角色的逆境效果（百分比）</td></tr>
+                <tr><td>有利属性宝石</td><td>提升角色的有利属性增幅（百分比）</td></tr>
+                <tr><td>伤害上限宝石</td><td>提升角色的伤害上限（百分比）</td></tr>
+                <tr><td>属性伤害减免宝石</td><td>提升角色的属性伤害减免（百分比）</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-grid card-grid--two">
+          <div class="card">
+            <h3>合成</h3>
+            <p>1. 消耗 2 颗或 3 颗相同等级的宝石可以合成高一级的宝石。</p>
+            <p>2. 放入相同属性的宝石合成出的高一级宝石必定为放入宝石的属性。</p>
+            <p>3. 放入不同属性的宝石合成出的高一级宝石的属性随机。</p>
+          </div>
+          <div class="card">
+            <h3>融合</h3>
+            <p>1. 消耗 2 颗相同等级但不同属性宝石可以融合为同等级的双属性宝石。</p>
+            <p>2. 融合出的双属性宝石有普通，精良，史诗，传说 4 种品质。</p>
+            <p>3. 品质越高，双属性宝石继承原来宝石的属性比例越高。</p>
+            <p>4. 概率为：普通 69%，精良 20%，史诗 10%，传说 1%。</p>
+            <p>5. 可以消耗特定的融合卡，使融合出的宝石必定为指定品质及以上。</p>
+          </div>
+          <div class="card">
+            <h3>分解</h3>
+            <p>1. 可以将双属性宝石分解为低一等级的单属性宝石。</p>
+            <p>2. 分解获得的宝石的数量和属性随机。</p>
+            <p>3. 数量概率：1 颗 35%，2 颗 25%，3 颗 20%，4 颗 11%，5 颗 7%，6 颗 2%。</p>
+            <p>4. 消耗无损分解卡，可以使分解获得的宝石必定为融合时消耗的宝石。</p>
+          </div>
+          <div class="card">
+            <h3>特效</h3>
+            <p>1. 当装备了 8 级单属性宝石，史诗品质的 8 级双属性宝石，传说品质的 8 级双属性宝石后，主角身上将出现特效。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 -->
+      <section id="daily">
+        <header class="section-head">
+          <p class="eyebrow"><span>09</span><span class="label">DAILY · 日常</span></p>
+          <h2>日常必做<a class="heading-anchor" href="#daily" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="checklist-head">
+          <div>
+            <h3>主要日常</h3>
+            <p>勾选今天已完成的事项，进度会保存在本地。</p>
+          </div>
+          <div class="checklist-progress">
+            <span id="dailyProgress">0 / 6</span>
+            <div class="progress-pill" aria-hidden="true"><i id="dailyBar"></i></div>
+          </div>
+        </div>
+
+        <ul class="checklist" data-checklist="daily">
+          <li>
+            <label>
+              <input type="checkbox" data-item="daily-0">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-body"><strong>日常任务、每周任务、战令每周任务、限定卡池日常任务</strong><em>优先清完</em></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="daily-1">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-body"><strong>猎金</strong><em>每天 5 车高难副本的每日箱子，低概率掉落金砖</em></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="daily-2">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-body"><strong>黑爷爷</strong><em>黑洞材料主要来源，新手可蹭车</em></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="daily-3">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-body"><strong>刻印刷取</strong><em>每天可获得的刻印有数量上的限制</em></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="daily-4">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-body"><strong>活动本</strong><em>参与活动获取奖励</em></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="daily-5">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-body"><strong>武器刷取</strong><em>按需做各属性盘子需要刷取的各种武器</em></span>
+            </label>
+          </li>
+        </ul>
+
+        <blockquote class="quote">
+          <p>猎金曾经是一个数量战胜概率的故事。</p>
+        </blockquote>
+      </section>
+
+      <!-- 10 -->
+      <section id="guildwar">
+        <header class="section-head">
+          <p class="eyebrow"><span>10</span><span class="label">GUILD WAR · 古战场</span></p>
+          <h2>古战场完全指南<a class="heading-anchor" href="#guildwar" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>古战场是风之痕迹最重要的周期性活动，零氪党的核心资源来源。</p>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>周期</dt>
+            <dd>预选 → 4 场本战 → 最终日全团打 BOSS</dd>
+          </div>
+          <div class="fact">
+            <dt>时长</dt>
+            <dd>约一周</dd>
+          </div>
+          <div class="fact">
+            <dt>分组</dt>
+            <dd>A 组 / B 组 / C 组。B 组前列 &gt; A 组末尾（“B 胜比 A 败奖励更好”）</dd>
+          </div>
+        </dl>
+
+        <div class="card">
+          <h3>核心规则</h3>
+          <p>古战场期间不能退团 / 进团 · 每天约 10:00~24:00 可打（拉闸时间） · 按贡献值绝对值相近匹配对手 · 排名前十的团叫“天团”。</p>
+        </div>
+
+        <h3>流程</h3>
+        <ol class="steps">
+          <li>第一天刷监视者【成体】（触手怪）获取肉（果实），<strong>第一天果实不要拿去打 BOSS</strong>。</li>
+          <li>第二天开始根据公会贡献分情况选择是继续刷肉，还是用肉在裂隙中打 90 / 150 / 200 使徒获取贡献分 + 箱子。</li>
+          <li>最终日全团一起打 BOSS。</li>
+          <li>不要忘记<strong>抽取转盘战货</strong>和<strong>领取活动任务报酬</strong>。</li>
+        </ol>
+
+        <h3>个排分档</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">档位</th><th scope="col">排名</th><th scope="col">奖励</th></tr></thead>
+              <tbody>
+                <tr><td>一档（终末传奇）</td><td>1-2000</td><td>多一个十连</td></tr>
+                <tr><td>二档（终末英雄）</td><td>2001-10000</td><td>标准奖励</td></tr>
+                <tr><td>三档及以下</td><td>10000+</td><td>基础奖励</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>奖励</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--term">
+              <thead><tr><th scope="col">奖励</th><th scope="col">数量 / 价值</th></tr></thead>
+              <tbody>
+                <tr><td><strong>魂石</strong></td><td>一场约 1 井（200 抽所需的石头量）</td></tr>
+                <tr><td><strong>皇家神木枝</strong></td><td>一场约 300 奖章（商店兑换，300 奖章 / 个，上限 8 个）</td></tr>
+                <tr><td><strong>圣魂金锭</strong></td><td>一场约 300 奖章（商店兑换，300 奖章 / 块，上限 3 块）</td></tr>
+                <tr><td><strong>始源人格（天人）武器自选箱</strong></td><td>制作和突破天人武器的重要材料（天人武器箱中的武器分解后获得“人格雏形”道具，用于突破天人武器）</td></tr>
+                <tr><td><strong>属性石板自选箱</strong></td><td>属性石板：武器，魔物等突破的常用的道具</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="quote-grid">
+          <blockquote class="quote"><p>打完团硬生生给了一井。</p></blockquote>
+          <blockquote class="quote"><p>照这个速度多开几次古战场就做完天人了。</p></blockquote>
+        </div>
+
+        <h3>新手参与策略</h3>
+        <ol class="steps">
+          <li>能刷肉就能参与，不需要毕业盘子。</li>
+          <li>刷 90 使徒拿箱子，速度快。</li>
+          <li>200 使徒刷贡献分保排名。</li>
+        </ol>
+      </section>
+
+      <!-- 11 -->
+      <section id="endgame">
+        <header class="section-head">
+          <p class="eyebrow"><span>11</span><span class="label">ENDGAME · 高难</span></p>
+          <h2>高难与爬塔<a class="heading-anchor" href="#endgame" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>风之痕迹的高难副本和爬塔副本是游戏中最具挑战性的内容，适合有一定经验和盘子练度的玩家尝试。以下给出链接通往各个高难的机制讲解，同样，部分攻略可能已经过时，所以这里仅供参考，实际情况需要各位自行甄别。</p>
+        <p>至于神骸系列副本，B 站视频和 Tap 论坛基本都有较多相关攻略，我这里就不多赘述了，可以自行寻找。</p>
+        <p>对于爬塔，前 50-60 层左右可以用土天人的毕业活动盘（武器全 15 级，多带点生命词条，满级生命刻印）来速推。</p>
+
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--wide">
+              <thead><tr><th scope="col">作者</th><th scope="col">平台</th><th scope="col">内容</th><th scope="col">链接</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>蚩妄</strong></td>
+                  <td>TapTap 风之痕迹论坛</td>
+                  <td>【副本攻略】难民攻略第二期：高难黑爷爷</td>
+                  <td><a class="link-pill" href="https://www.taptap.cn/moment/760488588243633131" target="_blank" rel="noopener noreferrer">点击直达<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>墨染千秋</strong></td>
+                  <td>TapTap 风之痕迹论坛</td>
+                  <td>关于冥土的攻略教学，希望对各位有所帮助</td>
+                  <td><a class="link-pill" href="https://www.taptap.cn/moment/851984469547024905" target="_blank" rel="noopener noreferrer">点击直达<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>blake</strong></td>
+                  <td>TapTap 风之痕迹论坛</td>
+                  <td>无终冥土·俄耳浦斯详细机制及某种疑似 bug</td>
+                  <td><a class="link-pill" href="https://www.taptap.cn/moment/835275154744411366" target="_blank" rel="noopener noreferrer">点击直达<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>一把火烧死</strong></td>
+                  <td>B 站</td>
+                  <td>风之痕迹孕星烛母打法思路介绍</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/video/BV1CgDxBuEHx?spm_id_from=333.1387.homepage.video_card.click" target="_blank" rel="noopener noreferrer">点击直达<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>Decem</strong></td>
+                  <td>TapTap 风之痕迹论坛</td>
+                  <td>土天人超低配置速刷</td>
+                  <td><a class="link-pill" href="https://www.taptap.cn/moment/771264347237254657" target="_blank" rel="noopener noreferrer">点击直达<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>夜-____</strong></td>
+                  <td>B 站</td>
+                  <td>风之痕迹 6 属方阵爬塔，保底 90 层</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/video/BV1zoai6QE36/?spm_id_from=333.1387.upload.video_card.click" target="_blank" rel="noopener noreferrer">点击直达<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section id="pay">
+        <header class="section-head">
+          <p class="eyebrow"><span>12</span><span class="label">SPENDING · 氪金</span></p>
+          <h2>氪金建议<a class="heading-anchor" href="#pay" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-title-row">
+              <h3>月卡</h3>
+              <span class="tag tag--accent">推荐</span>
+            </div>
+            <p>廉价实用，额外自发次数 + 魂石 + 玩法副本扫荡券（可快速获取角色魔物的升级资源，以及快速消耗体力）+ 离线挂机（离线挂机经常出 bug，不建议专门为了离线开月卡）。</p>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              <h3>限定礼包</h3>
+              <span class="tag">按需</span>
+            </div>
+            <p>含树枝、属性钢、黑钢的礼包优先。</p>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              <h3>直接氪金抽卡</h3>
+              <span class="tag tag--gold">土豪档</span>
+            </div>
+            <p>老王盘成型。</p>
+          </div>
+        </div>
+
+        <blockquote class="quote">
+          <p>没井不下池。</p>
+          <span class="attr">— 群内共识</span>
+        </blockquote>
+
+        <div class="card-grid card-grid--two">
+          <div class="card">
+            <h3>抽卡策略</h3>
+            <p>风之痕迹 1 井 = <strong>200 抽</strong>保底，可自选当期 UP 角色 / 召唤。石头来源：古战场（约 1 井）+ 四塔爬满（约 1 井多）+ 日常。<strong>保证手中常驻 1 井以上的石头（200 抽）</strong>，挑关键池下手（年兽池、限定角色池），不要每期都抽。</p>
+          </div>
+          <div class="card">
+            <h3>树枝使用铁律</h3>
+            <p><strong>树枝是游戏中最稀缺的资源</strong>，比钢珍贵得多。只用来突破核心魔物 / 召唤石（老王、年兽等）。</p>
+          </div>
+          <div class="card">
+            <h3>金月使用铁律</h3>
+            <p>金月是不可再生（极难再生）资源。<strong>唯一用途：兑换石油武器</strong>（100 金月 = 1 把石油武器）。不要用金月换钢、换黑钢或任何其他材料。</p>
+          </div>
+          <div class="card">
+            <h3>黑钢使用</h3>
+            <p>黑钢稀有度与金砖类似，但更不容易获取。只用在确定长期使用的 LM 武器上。<strong>集中投入一个属性</strong>，数量不够不要各属性平均投入。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 -->
+      <section id="roadmap">
+        <header class="section-head">
+          <p class="eyebrow"><span>13</span><span class="label">ROADMAP · 成长路线</span></p>
+          <h2>成长路线<a class="heading-anchor" href="#roadmap" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="card">
+          <p>新手成长路线、阶段目标其实很简单。自从新版本更新之后，猎金的大改导致目前圣魂金锭的获取变得更加困难，所以新人前期老老实实过主线和刷动物园，做个动物园的盘子，后续就可以去刷方阵。做好方阵后，慢慢的积累资源，做自己喜欢的王盘，乃至至尊盘。养成游戏没有什么一定要遵守的规矩，你把这游戏当看看美少女立绘也不会有人说什么的，随心玩即可。</p>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <span class="phase">Stage 01 · 起步</span>
+            <h4>主线 &amp; 动物园</h4>
+            <p>老老实实过主线、刷动物园，先做出一套动物园的盘子。</p>
+          </li>
+          <li>
+            <span class="phase">Stage 02 · 进阶</span>
+            <h4>方阵成型</h4>
+            <p>用动物园的盘子继续刷方阵，把方阵做齐。</p>
+          </li>
+          <li>
+            <span class="phase">Stage 03 · 积累</span>
+            <h4>资源沉淀</h4>
+            <p>做好方阵后慢慢积累资源，等待关键卡池与突破材料。</p>
+          </li>
+          <li>
+            <span class="phase">Stage 04 · 自由</span>
+            <h4>王盘 / 至尊盘</h4>
+            <p>做自己喜欢的王盘乃至至尊盘。养成游戏没有一定要遵守的规矩，随心玩即可。</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 14 -->
+      <section id="thanks">
+        <header class="section-head">
+          <p class="eyebrow"><span>14</span><span class="label">CREDITS · 致谢</span></p>
+          <h2>致谢<a class="heading-anchor" href="#thanks" data-anchor aria-label="复制本章链接" title="复制本章链接"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="card">
+          <p>感谢所有为 Wiki 贡献内容的玩家和社区成员，群友的日常讨论、攻略分享和新手答疑是本文最重要的信息来源，有你们的坚持是哼唧的荣幸。</p>
+          <p>本 Wiki 由本人 <strong>墨染千秋</strong>（来自中国），集社区攻略、群友反馈、借鉴 <strong>落樱若飘雪</strong> 旧版 Wiki，独立编写。</p>
+          <p>若有勘误，请联系我的 QQ：<strong>1114054972</strong>，并阐明来意。我的 GitHub：<a href="https://github.com/Purple-Fog" target="_blank" rel="noopener noreferrer">Purple-Fog</a>。本人目前在国际平台仅使用 GitHub 账号，其他以我名义出现的账号均为假冒。</p>
+          <p>若有转载，请注明出处。</p>
+        </div>
+
+        <div class="note note--info">
+          <span class="note-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+          <div class="note-body">本页面为非官方玩家 Wiki，内容基于 <strong>2026 年 10 月</strong>版本整理。游戏版本与攻略环境会持续变化，请结合最新社区信息自行判断。</div>
+        </div>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#begin" aria-label="回到顶部">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></span>
+        <span class="brand-text"><strong>风之痕迹</strong><em>Starter Wiki</em></span>
+      </a>
+      <p>写给新人的入坑路线图。愿你在风里，少走一点弯路。</p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <span>章节</span>
+        <a href="#what">游戏是什么</a>
+        <a href="#grid">武器盘基础</a>
+        <a href="#guildwar">古战场指南</a>
+        <a href="#roadmap">成长路线</a>
+      </div>
+      <div class="footer-col">
+        <span>速查</span>
+        <a href="#terms">黑话术语</a>
+        <a href="#resource">重要资源</a>
+        <a href="#imprint">刻印系统</a>
+        <a href="#gem">宝石系统</a>
+      </div>
+      <div class="footer-col">
+        <span>关于</span>
+        <a href="#thanks">致谢与联系方式</a>
+        <a href="#begin">回到首页</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 风之痕迹新人向 Wiki · 由 墨染千秋 编写 · 非官方资料站</span>
+    <span>勘误 / 转载：QQ 1114054972</span>
+  </div>
+</footer>
+
+<!-- ===== Utilities ===== -->
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部">
+  <svg class="ring" viewBox="0 0 46 46" aria-hidden="true">
+    <circle class="ring-bg" cx="23" cy="23" r="20"/>
+    <circle class="ring-fg" id="backTopRing" cx="23" cy="23" r="20"/>
+  </svg>
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="drawer" aria-label="移动端目录" aria-hidden="true">
+  <div class="drawer-head">
+    <a class="brand" href="#begin">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></span>
+      <span class="brand-text"><strong>风之痕迹</strong><em>Starter Wiki</em></span>
+    </a>
+    <button class="icon-btn" id="drawerClose" type="button" aria-label="关闭目录">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+
+  <nav class="toc">
+    <a href="#begin" data-toc><span class="num">00</span><span>首页</span></a>
+    <a href="#what" data-toc><span class="num">01</span><span>游戏是什么</span></a>
+    <a href="#terms" data-toc><span class="num">02</span><span>黑话术语词典</span></a>
+    <a href="#grid" data-toc><span class="num">03</span><span>武器盘基础</span></a>
+    <a href="#summon" data-toc><span class="num">04</span><span>魔物 / 召唤石</span></a>
+    <a href="#start" data-toc><span class="num">05</span><span>开局属性选择</span></a>
+    <a href="#resource" data-toc><span class="num">06</span><span>重要资源</span></a>
+    <a href="#imprint" data-toc><span class="num">07</span><span>刻印系统</span></a>
+    <a href="#gem" data-toc><span class="num">08</span><span>宝石系统</span></a>
+    <a href="#daily" data-toc><span class="num">09</span><span>日常必做</span></a>
+    <a href="#guildwar" data-toc><span class="num">10</span><span>古战场完全指南</span></a>
+    <a href="#endgame" data-toc><span class="num">11</span><span>高难与爬塔</span></a>
+    <a href="#pay" data-toc><span class="num">12</span><span>氪金建议</span></a>
+    <a href="#roadmap" data-toc><span class="num">13</span><span>成长路线</span></a>
+    <a href="#thanks" data-toc><span class="num">14</span><span>致谢</span></a>
+  </nav>
+
+  <div class="drawer-foot">
+    最后更新 2026-10-12<br>
+    阅读时长 <span id="readTimeDrawer">约 12 分钟</span>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traces of Wind · Beginner Wiki</title>
+<meta name="description" content="A beginner's guide to Traces of Wind: weapon grids, monsters and summons, imprints, gems, Guild War, and a complete growth roadmap.">
+<meta name="theme-color" content="#f2f7f5">
+<link rel="alternate" hreflang="zh-CN" href="wind-traces.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23148c78'/%3E%3Cpath d='M14 26h24a7 7 0 1 0-7-7M14 38h30a6 6 0 1 1-6 6M14 32h18' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .lang-link {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .lang-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+  @media (max-width: 440px) {
+    .lang-link { padding: 0 10px; font-size: 11px; }
+  }
+  @media (max-width: 340px) {
+    .lang-link { display: none; }
+    .brand-text strong { font-size: 14px; }
+  }
+  @media (min-width: 721px) {
+    .glossary-bar {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+    .glossary-bar .tabs { align-self: flex-start; }
+    .glossary-bar .search {
+      align-self: flex-end;
+      width: 320px;
+      min-width: 320px;
+    }
+  }
+  .table--links td:first-child { white-space: nowrap; }
+  .card-title-row { gap: 10px; }
+  .card-title-row h3 { font-size: 17px; }
+</style>
+<script>
+  (function () {
+    try {
+      var forced = new URLSearchParams(window.location.search).get('theme');
+      var saved = localStorage.getItem('windwiki-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = forced === 'light' || forced === 'dark' ? forced : saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#what">Skip to content</a>
+
+<!-- ===== SVG icon sprite ===== -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/><path d="M17.7 7.7A2.5 2.5 0 1 1 19.5 12H2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 3 8 9l4 12 4-12-4-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 3.5 20.5 9.5M19 4l1 1-9 9-2-2z"/><path d="m14 10-8 8-2 2 2 .5 2-2 8-8"/><path d="m5 15 4 4"/></symbol>
+  <symbol id="i-wing" viewBox="0 0 24 24"><path d="M3 12c5.5 0 9-2 12-6 2.5-2.5 4.5-2 6-1-1 5-4 9-8 11-3 1.5-6 1.5-10 1"/><path d="M7 15c2-3 5-5 9-6"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-7 0-4.5-3.5-7.5-7-12-3.5 4.5-7 7.5-7 12 0 4.2 3 7 7 7z"/><path d="M12 22c1.8 0 3-1.4 3-3.2 0-2-1.5-3.3-3-5-1.5 1.7-3 3-3 5 0 1.8 1.2 3.2 3 3.2z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6z"/><path d="m11 7-7 7 3 3 7-7"/><path d="m3 21 3-3"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1L13 19.1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-tower" viewBox="0 0 24 24"><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5M9 10h6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M6 16V9a4 4 0 0 1 4-4h5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+</svg>
+
+<div class="progress-track" aria-hidden="true"><div class="progress-track__bar" id="progressBar"></div></div>
+
+<!-- ===== Header ===== -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#begin" aria-label="Traces of Wind Wiki home">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></span>
+      <span class="brand-text"><strong>Traces of Wind</strong><em>Starter Wiki</em></span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="#what">Overview</a>
+      <a href="#terms">Glossary</a>
+      <a href="#grid">Weapon Grid</a>
+      <a href="#daily">Daily</a>
+      <a href="#guildwar">Guild War</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="lang-link" href="wind-traces.html" hreflang="zh-CN" aria-label="Switch to Chinese version">Chinese</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="icon-btn" id="menuToggle" type="button" aria-label="Open table of contents" aria-controls="drawer" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="begin">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="pulse" aria-hidden="true"></span>October 2026 · Current Meta</p>
+        <h1 class="hero-title" style="font-size:clamp(40px,5.4vw,68px);letter-spacing:-0.015em">Traces of Wind</h1>
+        <p class="hero-sub">Beginner's Guide<span class="slash">/</span>Wiki</p>
+        <p class="hero-lead">Start from zero and learn this GBF-like, grind-heavy anime gacha. Weapon grids, summons, imprints, Guild War, and a growth path — a complete roadmap for newcomers.</p>
+
+        <div class="hero-cta">
+          <a class="btn btn--primary" href="#what">Start reading<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn btn--ghost" href="#terms">Glossary<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></a>
+        </div>
+
+        <ul class="hero-facts">
+          <li><strong>14</strong><span>Chapters</span></li>
+          <li><strong>6</strong><span>Elements</span></li>
+          <li><strong>10</strong><span>Grid Slots</span></li>
+          <li><strong>200</strong><span>Spark</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="hero-art" viewBox="0 0 420 420" role="presentation">
+          <defs>
+            <linearGradient id="gWind" x1="52" y1="64" x2="372" y2="368" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#2fae90"/>
+              <stop offset="0.55" stop-color="#3f9ec9"/>
+              <stop offset="1" stop-color="#5f8fe0"/>
+            </linearGradient>
+            <radialGradient id="gGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#45bfa5" stop-opacity="0.30"/>
+              <stop offset="0.65" stop-color="#45bfa5" stop-opacity="0.07"/>
+              <stop offset="1" stop-color="#45bfa5" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <circle cx="210" cy="210" r="205" fill="url(#gGlow)"/>
+
+          <g fill="none" stroke="url(#gWind)">
+            <circle cx="210" cy="210" r="176" stroke-opacity="0.22" stroke-dasharray="2 9"/>
+            <circle cx="210" cy="210" r="138" stroke-opacity="0.14"/>
+            <circle cx="210" cy="210" r="96" stroke-opacity="0.28" stroke-dasharray="1 6"/>
+          </g>
+
+          <text class="watermark" x="210" y="264" text-anchor="middle">風</text>
+
+          <g class="wind-swirls" fill="none" stroke="url(#gWind)" stroke-linecap="round">
+            <path d="M64 246c46-44 96-58 146-44 48 13 76 48 146 20" stroke-width="1.7"/>
+            <path d="M84 292c40-26 84-32 120-16 40 18 66 8 118-14" stroke-width="1.4" opacity="0.8"/>
+            <path d="M98 194c44-24 92-26 132-4 30 16 52 18 88 6" stroke-width="1.2" opacity="0.65"/>
+          </g>
+
+          <g class="orbit-spin">
+            <circle class="orbit-dot" cx="210" cy="34" r="4.5"/>
+            <circle class="orbit-halo" cx="210" cy="34" r="9.5"/>
+            <circle class="orbit-dot orbit-dot--blue" cx="362.4" cy="122" r="3.5"/>
+            <circle class="orbit-dot" cx="362.4" cy="298" r="3.5"/>
+            <circle class="orbit-dot orbit-dot--blue" cx="210" cy="386" r="3"/>
+            <circle class="orbit-dot" cx="57.6" cy="298" r="3.5"/>
+            <circle class="orbit-dot orbit-dot--blue" cx="57.6" cy="122" r="3"/>
+          </g>
+
+          <g class="orbit-spin orbit-spin--reverse">
+            <circle class="orbit-dot" cx="210" cy="72" r="3"/>
+            <circle class="orbit-dot orbit-dot--blue" cx="329.5" cy="279" r="4.5"/>
+            <circle class="orbit-halo" cx="329.5" cy="279" r="9.5"/>
+            <circle class="orbit-dot" cx="90.5" cy="279" r="3"/>
+          </g>
+
+          <circle cx="210" cy="210" r="4.5" fill="url(#gWind)"/>
+        </svg>
+
+        <span class="hero-float hero-float--a"><span class="dot" aria-hidden="true"></span>10-slot grid</span>
+        <span class="hero-float hero-float--b"><span class="dot dot--blue" aria-hidden="true"></span>200-pull spark</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Body ===== -->
+  <div class="layout">
+
+    <!-- Sidebar TOC -->
+    <aside class="sidebar" aria-label="Chapter contents">
+      <div class="toc-card">
+        <div class="toc-head"><span>Contents</span><span class="toc-count">14</span></div>
+        <nav class="toc">
+          <a href="#begin" data-toc><span class="num">00</span><span>Home</span></a>
+          <a href="#what" data-toc><span class="num">01</span><span>What Is the Game?</span></a>
+          <a href="#terms" data-toc><span class="num">02</span><span>Slang Glossary</span></a>
+          <a href="#grid" data-toc><span class="num">03</span><span>Weapon Grid</span></a>
+          <a href="#summon" data-toc><span class="num">04</span><span>Monsters / Summons</span></a>
+          <a href="#start" data-toc><span class="num">05</span><span>Starting Element</span></a>
+          <a href="#resource" data-toc><span class="num">06</span><span>Key Resources</span></a>
+          <a href="#imprint" data-toc><span class="num">07</span><span>Imprints</span></a>
+          <a href="#gem" data-toc><span class="num">08</span><span>Gems</span></a>
+          <a href="#daily" data-toc><span class="num">09</span><span>Daily Routine</span></a>
+          <a href="#guildwar" data-toc><span class="num">10</span><span>Guild War</span></a>
+          <a href="#endgame" data-toc><span class="num">11</span><span>Endgame &amp; Tower</span></a>
+          <a href="#pay" data-toc><span class="num">12</span><span>Spending</span></a>
+          <a href="#roadmap" data-toc><span class="num">13</span><span>Roadmap</span></a>
+          <a href="#thanks" data-toc><span class="num">14</span><span>Credits</span></a>
+        </nav>
+        <div class="toc-foot">
+          <strong>Traces of Wind · Beginner</strong>
+          Updated 2026-10-12<br>
+          Read time <span id="readTime">~12 min</span>
+        </div>
+      </div>
+    </aside>
+
+    <article class="content">
+
+      <!-- 01 -->
+      <section id="what">
+        <header class="section-head">
+          <p class="eyebrow"><span>01</span><span class="label">OVERVIEW · THE BASICS</span></p>
+          <h2>What Is the Game?<a class="heading-anchor" href="#what" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>Traces of Wind is a <strong>GBF-like</strong>, anime-style, grind-heavy (farm) mobile game. The core loop is:</p>
+
+        <div class="flow" aria-label="Core gameplay loop">
+          <div class="flow-step"><span class="idx">01</span><span>Farm dungeons for weapon materials</span></div>
+          <span class="flow-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          <div class="flow-step"><span class="idx">02</span><span>Build better and more weapon grids (10 slots)</span></div>
+          <span class="flow-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          <div class="flow-step"><span class="idx">03</span><span>Clear higher-tier dungeons</span></div>
+        </div>
+
+        <h3>Core Features</h3>
+        <div class="card-grid">
+          <div class="card feature">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></span>
+            <div>
+              <h3>6 Elements</h3>
+              <div class="elements">
+                <span class="el el--wind">Wind</span>
+                <span class="el el--earth">Earth</span>
+                <span class="el el--water">Water</span>
+                <span class="el el--fire">Fire</span>
+                <span class="el el--light">Light</span>
+                <span class="el el--dark">Dark</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card feature">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>
+            <div>
+              <h3>Weapon Grid System</h3>
+              <p>1 main-hand + 9 sub-weapons; together they set your damage ceiling.</p>
+            </div>
+          </div>
+
+          <div class="card feature">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+            <div>
+              <h3>Monster / Summon System</h3>
+              <p>1 main summon + 4 sub summons + 1 support summon.</p>
+            </div>
+          </div>
+
+          <div class="card feature">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-gem"/></svg></span>
+            <div>
+              <h3>Gem System</h3>
+              <p>Boosts every aspect of a character's stats.</p>
+            </div>
+          </div>
+
+          <div class="card feature">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <div>
+              <h3>Guild War + Eternals</h3>
+              <p>Large-scale team PvE + free top-tier characters for every element.</p>
+            </div>
+          </div>
+
+          <div class="card feature">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span>
+            <div>
+              <h3>Officially Tolerated Auto-Clickers</h3>
+              <p>Click-assist tools are tolerated; <strong class="danger">speed hacks are strictly banned</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="quote">
+          <p>This is a heavy grind game. You'll spend a lot of time auto-farming materials. Guildmates running 24-hour scripts is normal. New players should be prepared.</p>
+        </blockquote>
+      </section>
+
+      <!-- 02 -->
+      <section id="terms">
+        <header class="section-head">
+          <p class="eyebrow"><span>02</span><span class="label">GLOSSARY · QUICK REFERENCE</span></p>
+          <h2>Slang &amp; Term Glossary<a class="heading-anchor" href="#terms" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="glossary" data-glossary>
+          <div class="glossary-bar">
+            <div class="tabs" role="tablist" aria-label="Term categories">
+              <button class="tab is-active" id="tab-gear" type="button" role="tab" aria-selected="true" aria-controls="panel-gear" data-tab="gear">Gear &amp; Progress<span class="tab-count" hidden></span></button>
+              <button class="tab" id="tab-battle" type="button" role="tab" aria-selected="false" aria-controls="panel-battle" data-tab="battle">Combat<span class="tab-count" hidden></span></button>
+              <button class="tab" id="tab-dungeon" type="button" role="tab" aria-selected="false" aria-controls="panel-dungeon" data-tab="dungeon">Dungeons &amp; Co-op<span class="tab-count" hidden></span></button>
+              <button class="tab" id="tab-gw" type="button" role="tab" aria-selected="false" aria-controls="panel-gw" data-tab="gw">Guild War<span class="tab-count" hidden></span></button>
+              <button class="tab" id="tab-slang" type="button" role="tab" aria-selected="false" aria-controls="panel-slang" data-tab="slang">Community Slang<span class="tab-count" hidden></span></button>
+            </div>
+
+            <label class="search" for="glossSearch">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="glossSearch" type="search" placeholder="Search terms, e.g. Gold Moon" autocomplete="off" spellcheck="false">
+              <kbd>/</kbd>
+            </label>
+          </div>
+
+          <p class="search-status" id="glossStatus"><strong>50</strong> terms · browse by category or type a keyword</p>
+
+          <div class="tab-panel is-active" id="panel-gear" role="tabpanel" aria-labelledby="tab-gear" data-panel="gear" data-label="Gear &amp; Progression">
+            <div class="table-wrap table-wrap--glossary">
+              <div class="table-scroll">
+                <table class="table--term">
+                  <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><td>Farm</td><td>Repeatedly clear dungeons to collect materials.</td></tr>
+                    <tr><td>Magna</td><td>Free Magna-series weapons / grid.</td></tr>
+                    <tr><td>Primal</td><td>Primal-series premium weapons / grid. Depending on how many Oil Weapons it runs (0–2), it's called a Low Primal, Primal, or Supreme grid.</td></tr>
+                    <tr><td>LM</td><td>Limited weapons with a limit tag; the backbone of a Primal grid.</td></tr>
+                    <tr><td>Royal Sacred Branch / Branch</td><td>Used to uncap summons; <strong>the scarcest resource in the game</strong>.</td></tr>
+                    <tr><td>Gold Moon</td><td>Gacha currency; <strong>its only use is exchanging for Oil Weapons</strong> (100 Gold Moons = 1 Oil Weapon).</td></tr>
+                    <tr><td>Oil Weapon</td><td>A powerful weapon bought with Gold Moons in the Seal Shop, 100 Gold Moons each. <strong class="danger">Don't decide on your own — ask veteran guildmates first.</strong></td></tr>
+                    <tr><td>Black Steel</td><td>Used to uncap LM weapons; rare, similar to Gold Bricks but harder to obtain.</td></tr>
+                    <tr><td>Gold Brick</td><td>Used to uncap Eternals weapons, Law Weapons, star-filling LM weapons, or other weapons you need. Drops from Guild War and gold hunting.</td></tr>
+                    <tr><td>Black Hole</td><td>Dropped by Demon Lord Novik (Grandpa Black). Needed for final uncaps, Eternals, and class weapon crafting.</td></tr>
+                    <tr><td>Imprint</td><td>Character gear system with 3 slots and main / sub stats; covered later.</td></tr>
+                    <tr><td>Max Uncap / Final Uncap</td><td>Max uncap: a monster reaches its maximum uncap level. Final uncap: a weapon reaches its maximum uncap level.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-empty" hidden>No matching terms. Try another keyword.</p>
+          </div>
+
+          <div class="tab-panel" id="panel-battle" role="tabpanel" aria-labelledby="tab-battle" data-panel="battle" data-label="Combat" hidden>
+            <div class="table-wrap table-wrap--glossary">
+              <div class="table-scroll">
+                <table class="table--term">
+                  <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><td>Charge Attack (Ougi)</td><td>A character's ultimate.</td></tr>
+                    <tr><td>Skill Damage</td><td>Damage dealt by skills.</td></tr>
+                    <tr><td>Global Damage Cap</td><td>The absolute damage ceiling for a single hit in the game.</td></tr>
+                    <tr><td>Stamina</td><td>More HP means more damage (the effect stops working below 25% HP).</td></tr>
+                    <tr><td>Enmity</td><td>Lower HP means more damage.</td></tr>
+                    <tr><td>DA / TA</td><td>Double / triple attack (only affects normal attacks).</td></tr>
+                    <tr><td>Keys</td><td>Number of skills pressed in a fight; fewer keys = faster.</td></tr>
+                    <tr><td>Run Turns</td><td>Keep cycling through turns.</td></tr>
+                    <tr><td>Rotation</td><td>Skill activation order.</td></tr>
+                    <tr><td>Debuff</td><td>A negative status effect (debuff).</td></tr>
+                    <tr><td>FA / Full Auto</td><td>Fully automatic combat.</td></tr>
+                    <tr><td>Ougi Off</td><td>Turn off auto charge attacks; normal attacks + skills only.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-empty" hidden>No matching terms. Try another keyword.</p>
+          </div>
+
+          <div class="tab-panel" id="panel-dungeon" role="tabpanel" aria-labelledby="tab-dungeon" data-panel="dungeon" data-label="Dungeons &amp; Multiplayer" hidden>
+            <div class="table-wrap table-wrap--glossary">
+              <div class="table-scroll">
+                <table class="table--term">
+                  <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><td>Zoo</td><td>Kingdom Calamity series, 4-element Magna bosses.</td></tr>
+                    <tr><td>Island Lord</td><td>Origin Behemoth series, 6-element Magna bosses.</td></tr>
+                    <tr><td>Elemental Lord</td><td>Candle Creation series, 6-element Magna bosses.</td></tr>
+                    <tr><td>Primal Raid</td><td>Divine Wing series, 6-element bosses.</td></tr>
+                    <tr><td>Angel</td><td>Valkyrie Ellriel, a high-difficulty boss and former gold-farming raid.</td></tr>
+                    <tr><td>Grandpa Black</td><td>Phantom of Demon Lord Novik, a high-difficulty boss dropping Grandpa Black boost weapons and materials (including Black Hole).</td></tr>
+                    <tr><td>Uncle Black</td><td>Demon Conslot, a high-difficulty boss dropping Uncle Black boost weapons and materials.</td></tr>
+                    <tr><td>Candle Mother</td><td>Star-Bearing Candle Mother, a high-difficulty boss dropping Candle Mother boost weapons and materials.</td></tr>
+                    <tr><td>Underworld / Black Sister</td><td>Endless Underworld · Orpheus, a high-difficulty boss dropping Underworld boost weapons and materials.</td></tr>
+                    <tr><td>Ride Along</td><td>Join someone else's room, contribute a little, and share the drops.</td></tr>
+                    <tr><td>Rescue</td><td>Finish a raid for someone who can't clear it.</td></tr>
+                    <tr><td>Host</td><td>Open your own room.</td></tr>
+                    <tr><td>Pug / River</td><td>Public battle-support rooms.</td></tr>
+                    <tr><td>Gold Hunting</td><td>Very low chance at Gold Bricks from the daily clear chests of high-difficulty bosses.</td></tr>
+                    <tr><td>Racing</td><td>Competing for contribution rank in multiplayer raids.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-empty" hidden>No matching terms. Try another keyword.</p>
+          </div>
+
+          <div class="tab-panel" id="panel-gw" role="tabpanel" aria-labelledby="tab-gw" data-panel="gw" data-label="Guild War" hidden>
+            <div class="table-wrap table-wrap--glossary">
+              <div class="table-scroll">
+                <table class="table--term">
+                  <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><td>Meat / Fruit</td><td>Dropped by mobs; the entry ticket for Abyss Apostles.</td></tr>
+                    <tr><td>Apostle</td><td>Abyss Apostle bosses in Guild War (Lv90 / 95 / 100 / 150 / 200, etc.).</td></tr>
+                    <tr><td>Battle Window</td><td>The daily window when Guild War battles are open.</td></tr>
+                    <tr><td>Deserter</td><td>Someone who doesn't farm honors during Guild War and only does one Meat and one Apostle per day for rewards.</td></tr>
+                    <tr><td>Script Guy</td><td>Someone who auto-farms Guild War with a script.</td></tr>
+                    <tr><td>Spark</td><td>A 200-pull guarantee (actually 180 pulls; pulls 10, 50, and 100 grant 20 tickets total).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-empty" hidden>No matching terms. Try another keyword.</p>
+          </div>
+
+          <div class="tab-panel" id="panel-slang" role="tabpanel" aria-labelledby="tab-slang" data-panel="slang" data-label="Community Slang" hidden>
+            <div class="table-wrap table-wrap--glossary">
+              <div class="table-scroll">
+                <table class="table--term">
+                  <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><td>Trash / Maggot</td><td>Guildmate self-mockery / teasing (“the whole guild is trash / maggots”).</td></tr>
+                    <tr><td>Slave Mentality</td><td>Self-mockery for being addicted to Traces of Wind — just a slave to Hengji.</td></tr>
+                    <tr><td>Hengji / Doubao</td><td>Affectionate nicknames for the game / its operator.</td></tr>
+                    <tr><td>Flash</td><td>Using a speed hack (<strong class="danger">strictly forbidden; account ban</strong>).</td></tr>
+                    <tr><td>Whale / Sow</td><td>Self-deprecating or teasing term for someone who spends heavily on the game.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="table-empty" hidden>No matching terms. Try another keyword.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section id="grid">
+        <header class="section-head">
+          <p class="eyebrow"><span>03</span><span class="label">WEAPON GRID · THE CORE</span></p>
+          <h2>Weapon Grid Basics<a class="heading-anchor" href="#grid" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>Each weapon grid has 1 main-hand weapon and 9 sub-weapons. All ten passive effects apply; the only difference is that the <strong>main-hand weapon's element</strong> sets the <strong>MC's element</strong>, and the <strong>main-hand weapon's charge attack</strong> sets the <strong>MC's charge attack</strong>.</p>
+
+        <h3>Magna vs. Primal</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--center table--wide">
+              <thead><tr><th scope="col"></th><th scope="col">Magna Grid</th><th scope="col">Primal Grid</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Investment</strong></td><td>Free / short-term</td><td>Premium / long-term</td></tr>
+                <tr><td><strong>Weapon source</strong></td><td>Dungeon drops</td><td>Limited gacha + Branch (Royal Sacred Branch) uncaps</td></tr>
+                <tr><td><strong>Recommended for</strong></td><td>All newcomers</td><td>Some spending + a clear plan</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>Key Weapons</h3>
+        <div class="card-grid card-grid--two">
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Law Weapon</h3>
+              <span class="tag tag--gold">Highest priority</span>
+            </div>
+            <p class="card-sub">a.k.a. God Weapon / Demon Weapon</p>
+            <p>Roughly equal to two limited LM weapons — one of the best uses of Gold Bricks. Magna players should make the Magna version (Demon Weapon) and choose an enchant direction based on the team's damage type.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Six-Wing Weapon</h3>
+              <span class="tag tag--accent">Elemental advantage</span>
+            </div>
+            <p class="card-sub">a.k.a. Seraphic Weapon · advantage-element counter</p>
+            <p>An independent multiplier against weak elements, with a huge damage boost against advantaged enemies. The materials aren't complicated.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Amplifier Weapon</h3>
+              <span class="tag">One copy only</span>
+            </div>
+            <p class="card-sub">a.k.a. Uncle Black / Candle Mother / Underworld weapons</p>
+            <p>Sources: Demon Conslot / Star-Bearing Candle Mother / Endless Underworld. You can only equip one Amplifier weapon at a time. Candle Mother and Underworld weapons need an enchant direction based on your team's damage type.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Divine Remains Weapon</h3>
+              <span class="tag tag--accent">Upgrade over Law</span>
+            </div>
+            <p class="card-sub">a.k.a. Dragon Weapon</p>
+            <p>Crafted with materials from the Divine Remains series. An upgrade over the Law Weapon; you can only equip one of Law or Dragon Weapon, and the enchant direction depends on your team's damage type.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Class Weapon</h3>
+              <span class="tag">Materials: Grandpa Black</span>
+            </div>
+            <p class="card-sub">Second-tier class main-hand</p>
+            <p>The main-hand weapon for each of the MC's second-tier classes. Crafted through the weapon crafting system with materials from Grandpa Black. Newbies can leech and ask guild veterans to carry.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Oil Weapon</h3>
+              <span class="tag tag--gold">100 Gold Moons</span>
+            </div>
+            <p class="card-sub">Gold Moons' only use</p>
+            <p>Exchanged with Gold Moon seals (100 Gold Moons = 1 Oil Weapon). Gold Moons are extremely scarce; <strong>their only use is Oil Weapons. Don't spend them on steel or anything else.</strong></p>
+          </div>
+        </div>
+
+        <div class="note">
+          <span class="note-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>
+          <div class="note-body"><strong>WARNING!!!</strong> Law / Divine Remains weapons and Amplifier weapons cannot share the same enchant. For example, if the former has Skill Damage Cap, the latter cannot — identical enchants do not stack in combat!!!</div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section id="summon">
+        <header class="section-head">
+          <p class="eyebrow"><span>04</span><span class="label">SUMMONS · MONSTERS</span></p>
+          <h2>Monsters / Summons<a class="heading-anchor" href="#summon" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>Each party brings 1 main summon, 4 sub summons, and 1 support summon. Main and support summons affect element bonuses; sub summons provide skill effects.</p>
+
+        <div class="note">
+          <span class="note-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>
+          <div class="note-body"><strong>Newbie warning!!!</strong> Turn off auto-dismantle for SR monsters before pulling!!! Most grids need two max-uncapped SR “Wyverns” of the matching element to cover attack and damage reduction.</div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--wide">
+              <thead><tr><th scope="col">Important Monster</th><th scope="col">Effect</th><th scope="col">Acquisition</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Nian Beast</strong></td><td>Resets all skill cooldowns (once).</td><td>New Year Nian Beast gacha</td></tr>
+                <tr><td><strong>Primal Monster</strong></td><td>Aura monster for the “God” element; the core of elemental boosting.</td><td>Gacha / spark tickets</td></tr>
+                <tr><td><strong>Magna Monster</strong></td><td>Aura monster for the “Demon” element; the core of elemental boosting.</td><td>Dungeons</td></tr>
+                <tr><td><strong>Burst monsters (Burn-All Flower, Qilin, etc.)</strong></td><td>Provide a short burst of massive damage for the team.</td><td>Limited gacha / gacha</td></tr>
+                <tr><td><strong>Elemental Dragons (large and small)</strong></td><td>Elemental ATK up and damage reduction against the resisted element.</td><td>Gacha</td></tr>
+                <tr><td><strong>Ancient Tower Monster</strong></td><td>Charge-attack buff + minor charge-gauge recovery; added in April 2026.</td><td>Ancient Tower materials, monster crafting</td></tr>
+                <tr><td><strong>Elemental Lord Monster</strong></td><td>Elemental Lord of the matching element; main-slot passive gives a large elemental ATK boost.</td><td>Gacha / spark</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section id="start">
+        <header class="section-head">
+          <p class="eyebrow"><span>05</span><span class="label">STARTER · FIRST ELEMENT</span></p>
+          <h2>Choosing Your Starting Element<a class="heading-anchor" href="#start" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>A quick recommendation for each element's Magna grid, to help newcomers pick an element they like for their first grid. Keep in mind that some guides are old and differ significantly from the current version. These links are only meant to help you through the transition; for follow-up advice, join the official or guild groups and ask veterans, or look for guides on Bilibili and TapTap.</p>
+
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--wide table--links">
+              <thead><tr><th scope="col">Author</th><th scope="col">Platform</th><th scope="col">Content</th><th scope="col">Link</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>ここいじ</strong></td>
+                  <td>Bilibili</td>
+                  <td>Beginner Origin series: one-image grids for the four basic elements (no characters)</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/opus/1158231454299193351?spm_id_from=333.1387.0.0" target="_blank" rel="noopener noreferrer">View<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>夜-____</strong></td>
+                  <td>Bilibili</td>
+                  <td>Traces of Wind: Earth Magna Candle Mother</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/video/BV1VFGX6TEKZ?spm_id_from=333.1387.collection.video_card.click" target="_blank" rel="noopener noreferrer">View<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>夜-____</strong></td>
+                  <td>Bilibili</td>
+                  <td>Traces of Wind: Dark Magna solo, Difficulty 10 Candle Mother grid</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/video/BV1pJah6kEYM/?spm_id_from=333.1387.upload.video_card.click" target="_blank" rel="noopener noreferrer">View<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>夜-____</strong></td>
+                  <td>Bilibili</td>
+                  <td>Traces of Wind: Light Magna and Light Universe, Underworld co-op rotation</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/video/BV14Rtb6KER2/?spm_id_from=333.1387.upload.video_card.click" target="_blank" rel="noopener noreferrer">View<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>夜-____</strong></td>
+                  <td>Bilibili</td>
+                  <td>Traces of Wind new server: Water Demon Sword, Grandpa Black rotation; if you don't have Yeko, use Luche</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/video/BV1sSpZ6eEBd/?spm_id_from=333.1387.upload.video_card.click" target="_blank" rel="noopener noreferrer">View<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section id="resource">
+        <header class="section-head">
+          <p class="eyebrow"><span>06</span><span class="label">RESOURCES · SCARCITY RANKED</span></p>
+          <h2>Key Resources (by Scarcity)<a class="heading-anchor" href="#resource" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--wide table--resource">
+              <thead><tr><th scope="col">Material</th><th scope="col">Alias</th><th scope="col">Use</th><th scope="col">Scarcity</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>Royal Sacred Branch</strong></td>
+                  <td>Branch</td>
+                  <td>Substitute item for uncapping monsters</td>
+                  <td><span class="tag tag--danger">Scarce</span> Only use it on core summons</td>
+                </tr>
+                <tr>
+                  <td><strong>Shimmering Seal</strong></td>
+                  <td>Gold Moon</td>
+                  <td>Exchange for Oil Weapons</td>
+                  <td>From gacha; its only use is Oil Weapons (100 = 1)</td>
+                </tr>
+                <tr>
+                  <td><strong>Soul Black Steel</strong></td>
+                  <td>Black Steel</td>
+                  <td>Substitute item for uncapping weapons. Unlike Gold Bricks, Black Bricks can be exchanged for elemental bricks in the synthesis menu, used for the 6-star final uncap of some LM weapons.</td>
+                  <td>Rare; similar to Gold Bricks but harder to get</td>
+                </tr>
+                <tr>
+                  <td><strong>Sacred Gold Ingot</strong></td>
+                  <td>Gold Brick</td>
+                  <td>Substitute item for uncapping weapons</td>
+                  <td>Core Guild War reward; low chance from Gold Hunting</td>
+                </tr>
+                <tr>
+                  <td><strong>Abyss Eye</strong></td>
+                  <td>Black Hole</td>
+                  <td>Final uncap weapons / Eternals materials / class weapons</td>
+                  <td>Drops from Demon Lord Novik (Grandpa Black); huge consumption</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section id="imprint">
+        <header class="section-head">
+          <p class="eyebrow"><span>07</span><span class="label">IMPRINTS · CHARACTER GEAR</span></p>
+          <h2>Imprint System<a class="heading-anchor" href="#imprint" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>Each character can equip <strong>3 imprints</strong>, greatly boosting their abilities.</p>
+
+        <h3>Imprint Slots and Main Stats</h3>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-title-row">
+              <h3>ATK / HP</h3>
+              <span class="tag tag--accent">Slot 1</span>
+            </div>
+            <p>ATK or HP; overall, HP is no worse than ATK.</p>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Element / Crit / Multiattack</h3>
+              <span class="tag tag--accent">Slot 2</span>
+            </div>
+            <p>Elemental ATK / crit rate / double-attack rate / triple-attack rate — fill whatever you lack.</p>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Damage Cap</h3>
+              <span class="tag tag--accent">Slot 3</span>
+            </div>
+            <p>Skill damage cap / normal attack damage cap / charge attack damage cap — choose based on your team's damage type.</p>
+          </div>
+        </div>
+
+        <h3>Sub-stats</h3>
+        <p>Among imprint sub-stats, <strong>“All Damage Cap”</strong> is far ahead of every other sub-stat and is the most important stat line.</p>
+
+        <h3>Sub-stat Effects</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--term">
+              <thead><tr><th scope="col">Sub-stat</th><th scope="col">Effect</th></tr></thead>
+              <tbody>
+                <tr><td><strong>All Damage Cap</strong></td><td>Raises damage cap; far ahead of other stats.</td></tr>
+                <tr><td><strong>Stamina</strong></td><td>More HP means more damage.</td></tr>
+                <tr><td><strong>Adversity</strong></td><td>Lower HP means lower damage.</td></tr>
+                <tr><td><strong>Elemental ATK</strong></td><td>Raises elemental ATK.</td></tr>
+                <tr><td><strong>Crit Rate</strong></td><td>Raises crit chance.</td></tr>
+                <tr><td><strong>Double Attack Rate</strong></td><td>Raises normal double-attack chance.</td></tr>
+                <tr><td><strong>Triple Attack Rate</strong></td><td>Raises normal triple-attack chance.</td></tr>
+                <tr><td><strong>Debuff Hit Rate</strong></td><td>Raises the chance of landing debuffs.</td></tr>
+                <tr><td><strong>Debuff Resistance</strong></td><td>Raises resistance to enemy debuffs.</td></tr>
+                <tr><td><strong>Healing</strong></td><td>Raises healing from healing skills.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>How to Get</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--center table--wide">
+              <thead><tr><th scope="col">Priority</th><th scope="col">Dungeon</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1</strong></td><td>Island Lord</td><td>Drops Magna imprints (e.g., “Demon Earth”, “Demon Wind”).</td></tr>
+                <tr><td><strong>2</strong></td><td>Primal Raid</td><td>Drops Primal imprints (e.g., “God Fire”, “God Water”).</td></tr>
+                <tr><td><strong>3</strong></td><td>Elemental Lord</td><td>Drops Elemental Lord imprints (e.g., “X Element ATK +20% / 30%”).</td></tr>
+                <tr><td><strong>4</strong></td><td>Grandpa Black</td><td>Drops Grandpa Black imprints.</td></tr>
+                <tr><td><strong>5</strong></td><td>Angel</td><td>Drops Angel imprints.</td></tr>
+                <tr><td><strong>6</strong></td><td>Candle Mother</td><td>Drops Candle Mother imprints.</td></tr>
+                <tr><td><strong>7</strong></td><td>Underworld</td><td>Drops Underworld imprints.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 -->
+      <section id="gem">
+        <header class="section-head">
+          <p class="eyebrow"><span>08</span><span class="label">GEMS · STAT BOOSTING</span></p>
+          <h2>Gem System<a class="heading-anchor" href="#gem" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>Gem System</h3>
+            <p>One of the core systems for boosting characters in Traces of Wind. By socketing gems into weapons at Lv15 or above, players can significantly improve a character's stats and combat power.</p>
+          </div>
+          <div class="card">
+            <h3>How to Get</h3>
+            <p>Buy from the Soul Stone Shop and Soul Crystal Shop.</p>
+            <p>Obtain from some event rewards.</p>
+          </div>
+        </div>
+
+        <h3>Gem Types</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--term">
+              <thead><tr><th scope="col">Gem Type</th><th scope="col">Main Stat</th></tr></thead>
+              <tbody>
+                <tr><td>Attack Gem</td><td>Raises ATK (flat).</td></tr>
+                <tr><td>Defense Gem</td><td>Raises DEF (percentage).</td></tr>
+                <tr><td>HP Gem</td><td>Raises HP (flat).</td></tr>
+                <tr><td>Crit Gem</td><td>Raises crit rate (percentage).</td></tr>
+                <tr><td>Crit Damage Gem</td><td>Raises crit damage (percentage).</td></tr>
+                <tr><td>Stamina Gem</td><td>Raises Stamina effect (percentage).</td></tr>
+                <tr><td>Adversity Gem</td><td>Raises Adversity effect (percentage).</td></tr>
+                <tr><td>Advantage Gem</td><td>Raises advantage-element bonus (percentage).</td></tr>
+                <tr><td>Damage Cap Gem</td><td>Raises damage cap (percentage).</td></tr>
+                <tr><td>Elemental Damage Reduction Gem</td><td>Raises elemental damage reduction (percentage).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-grid card-grid--two">
+          <div class="card">
+            <h3>Synthesis</h3>
+            <p>1. Consume 2 or 3 gems of the same level to synthesize a gem one level higher.</p>
+            <p>2. Gems of the same element always produce a higher gem of that element.</p>
+            <p>3. Gems of different elements produce a higher gem of a random element.</p>
+          </div>
+          <div class="card">
+            <h3>Fusion</h3>
+            <p>1. Consume 2 same-level gems of different elements to fuse a dual-element gem of the same level.</p>
+            <p>2. Fused dual-element gems have 4 qualities: Common, Fine, Epic, Legendary.</p>
+            <p>3. The higher the quality, the higher the proportion of the original gems' stats inherited.</p>
+            <p>4. Rates: Common 69%, Fine 20%, Epic 10%, Legendary 1%.</p>
+            <p>5. Specific fusion cards can guarantee a specified quality or above.</p>
+          </div>
+          <div class="card">
+            <h3>Breakdown</h3>
+            <p>1. A dual-element gem can be broken down into single-element gems one level lower.</p>
+            <p>2. The number and element of gems obtained are random.</p>
+            <p>3. Quantity rates: 1 gem 35%, 2 gems 25%, 3 gems 20%, 4 gems 11%, 5 gems 7%, 6 gems 2%.</p>
+            <p>4. A lossless breakdown card guarantees the gems consumed in fusion.</p>
+          </div>
+          <div class="card">
+            <h3>Special Effect</h3>
+            <p>1. Equipping a Lv8 single-element gem, an Epic Lv8 dual-element gem, and a Legendary Lv8 dual-element gem produces a special effect on the MC.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 -->
+      <section id="daily">
+        <header class="section-head">
+          <p class="eyebrow"><span>09</span><span class="label">DAILY · ROUTINE</span></p>
+          <h2>Daily Routine<a class="heading-anchor" href="#daily" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="checklist-head">
+          <div>
+            <h3>Main Dailies</h3>
+            <p>Check off what you've done today — progress is saved locally.</p>
+          </div>
+          <div class="checklist-progress">
+            <span id="dailyProgress">0 / 6</span>
+            <div class="progress-pill" aria-hidden="true"><i id="dailyBar"></i></div>
+          </div>
+        </div>
+
+        <ul class="checklist" data-checklist="daily">
+          <li>
+            <label>
+              <input type="checkbox" data-item="daily-0">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-body"><strong>Daily quests, weekly quests, battle-pass weeklies, limited-banner dailies</strong><em>Clear these first</em></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="daily-1">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-body"><strong>Gold Hunting</strong><em>5 high-difficulty daily chests per day; low chance at Gold Bricks</em></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="daily-2">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-body"><strong>Grandpa Black</strong><em>Main source of Black Hole materials; newbies can ride along</em></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="daily-3">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-body"><strong>Imprint Farming</strong><em>Daily imprint drops are capped</em></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="daily-4">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-body"><strong>Event Dungeons</strong><em>Play events for rewards</em></span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-item="daily-5">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-body"><strong>Weapon Farming</strong><em>Farm the weapons each element's grid needs</em></span>
+            </label>
+          </li>
+        </ul>
+
+        <blockquote class="quote">
+          <p>Gold hunting used to be a story of quantity beating probability.</p>
+        </blockquote>
+      </section>
+
+      <!-- 10 -->
+      <section id="guildwar">
+        <header class="section-head">
+          <p class="eyebrow"><span>10</span><span class="label">GUILD WAR · THE BIG EVENT</span></p>
+          <h2>Guild War: The Complete Guide<a class="heading-anchor" href="#guildwar" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>Guild War is the most important periodic event in Traces of Wind and the core resource source for free-to-play players.</p>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Cycle</dt>
+            <dd>Prelims → 4 main battles → final day: the whole guild fights the boss</dd>
+          </div>
+          <div class="fact">
+            <dt>Duration</dt>
+            <dd>About one week</dd>
+          </div>
+          <div class="fact">
+            <dt>Groups</dt>
+            <dd>Group A / B / C. Top of B &gt; bottom of A (“a B win rewards better than an A loss”).</dd>
+          </div>
+        </dl>
+
+        <div class="card">
+          <h3>Core Rules</h3>
+          <p>No leaving or joining a guild during Guild War · battles are open roughly 10:00–24:00 daily (the battle window) · opponents are matched by similar absolute contribution · the top ten guilds are called “Heavenly Guilds”.</p>
+        </div>
+
+        <h3>Flow</h3>
+        <ol class="steps">
+          <li>On day one, farm Watchers [Adult] (tentacle monsters) for Meat (Fruit). <strong>Do not spend day-one Fruit on the boss.</strong></li>
+          <li>From day two, decide based on guild contribution whether to keep farming Meat or use it in the Rift to fight Lv90 / 150 / 200 Apostles for contribution + chests.</li>
+          <li>On the final day, the whole guild fights the boss together.</li>
+          <li>Don't forget to <strong>spin the gacha wheel for war goods</strong> and <strong>claim event mission rewards</strong>.</li>
+        </ol>
+
+        <h3>Individual Ranking Tiers</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Tier</th><th scope="col">Rank</th><th scope="col">Reward</th></tr></thead>
+              <tbody>
+                <tr><td>Tier 1 (Terminal Legend)</td><td>1–2000</td><td>One extra 10-pull</td></tr>
+                <tr><td>Tier 2 (Terminal Hero)</td><td>2001–10000</td><td>Standard rewards</td></tr>
+                <tr><td>Tier 3 and below</td><td>10000+</td><td>Basic rewards</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>Rewards</h3>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--term">
+              <thead><tr><th scope="col">Reward</th><th scope="col">Amount / Value</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Soul Stones</strong></td><td>About 1 spark per war (the stones needed for 200 pulls)</td></tr>
+                <tr><td><strong>Royal Sacred Branch</strong></td><td>About 300 medals per war (shop exchange, 300 medals each, cap 8)</td></tr>
+                <tr><td><strong>Sacred Gold Ingot</strong></td><td>About 300 medals per war (shop exchange, 300 medals each, cap 3)</td></tr>
+                <tr><td><strong>Origin Personality (Eternals) Weapon Selector</strong></td><td>Key material for crafting and uncapping Eternals weapons (weapons from the Eternals weapon box break down into “Personality Prototype” items used to uncap Eternals weapons)</td></tr>
+                <tr><td><strong>Elemental Slab Selector</strong></td><td>Elemental Slabs: common items for uncapping weapons, monsters, etc.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="quote-grid">
+          <blockquote class="quote"><p>After the war, the guild literally handed out a spark.</p></blockquote>
+          <blockquote class="quote"><p>At this rate, a few more Guild Wars and the Eternals will be done.</p></blockquote>
+        </div>
+
+        <h3>Newbie Strategy</h3>
+        <ol class="steps">
+          <li>If you can farm Meat, you can participate — no finished grid required.</li>
+          <li>Farm Lv90 Apostles for chests; it's fast.</li>
+          <li>Farm Lv200 Apostles for contribution and ranking.</li>
+        </ol>
+      </section>
+
+      <!-- 11 -->
+      <section id="endgame">
+        <header class="section-head">
+          <p class="eyebrow"><span>11</span><span class="label">ENDGAME · HIGH-DIFFICULTY</span></p>
+          <h2>Endgame &amp; Tower<a class="heading-anchor" href="#endgame" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <p>High-difficulty dungeons and the tower are the most challenging content in Traces of Wind, aimed at players with some experience and grid investment. Below are links to mechanics guides for each fight. Again, some guides may be outdated, so use them for reference only and judge for yourself.</p>
+        <p>For the Divine Remains series, Bilibili videos and the TapTap forum already have plenty of guides, so I won't repeat them here — look them up yourself.</p>
+        <p>For the tower, the first 50–60 floors can be speed-cleared with a completed Earth Eternals event grid (all weapons Lv15, extra HP lines, max-level HP imprints).</p>
+
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="table--wide table--links">
+              <thead><tr><th scope="col">Author</th><th scope="col">Platform</th><th scope="col">Content</th><th scope="col">Link</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>蚩妄</strong></td>
+                  <td>TapTap Traces of Wind forum</td>
+                  <td>[Dungeon Guide] Refugee Guide Vol. 2: High-Difficulty Grandpa Black</td>
+                  <td><a class="link-pill" href="https://www.taptap.cn/moment/760488588243633131" target="_blank" rel="noopener noreferrer">View<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>墨染千秋</strong></td>
+                  <td>TapTap Traces of Wind forum</td>
+                  <td>Underworld guide and tips — hope it helps</td>
+                  <td><a class="link-pill" href="https://www.taptap.cn/moment/851984469547024905" target="_blank" rel="noopener noreferrer">View<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>blake</strong></td>
+                  <td>TapTap Traces of Wind forum</td>
+                  <td>Endless Underworld · Orpheus detailed mechanics and a suspected bug</td>
+                  <td><a class="link-pill" href="https://www.taptap.cn/moment/835275154744411366" target="_blank" rel="noopener noreferrer">View<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>一把火烧死</strong></td>
+                  <td>Bilibili</td>
+                  <td>Traces of Wind: Star-Bearing Candle Mother strategy overview</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/video/BV1CgDxBuEHx?spm_id_from=333.1387.homepage.video_card.click" target="_blank" rel="noopener noreferrer">View<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>Decem</strong></td>
+                  <td>TapTap Traces of Wind forum</td>
+                  <td>Earth Eternals ultra-low-investment speed farm</td>
+                  <td><a class="link-pill" href="https://www.taptap.cn/moment/771264347237254657" target="_blank" rel="noopener noreferrer">View<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+                <tr>
+                  <td><strong>夜-____</strong></td>
+                  <td>Bilibili</td>
+                  <td>Traces of Wind: 6-element Magna tower, guaranteed 90 floors</td>
+                  <td><a class="link-pill" href="https://www.bilibili.com/video/BV1zoai6QE36/?spm_id_from=333.1387.upload.video_card.click" target="_blank" rel="noopener noreferrer">View<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section id="pay">
+        <header class="section-head">
+          <p class="eyebrow"><span>12</span><span class="label">SPENDING · SMART MONEY</span></p>
+          <h2>Spending Advice<a class="heading-anchor" href="#pay" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Monthly Card</h3>
+              <span class="tag tag--accent">Best value</span>
+            </div>
+            <p>Cheap and useful: extra hosting attempts + Soul Stones + dungeon sweep tickets (for quickly getting character / monster upgrade resources and burning stamina) + offline auto-farm (offline mode is often buggy; don't buy the monthly card just for that).</p>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Limited Pack</h3>
+              <span class="tag">As needed</span>
+            </div>
+            <p>Prioritize packs containing Branches, elemental steel, or Black Steel.</p>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Direct Gacha</h3>
+              <span class="tag tag--gold">Whale tier</span>
+            </div>
+            <p>For finishing a Primal grid.</p>
+          </div>
+        </div>
+
+        <blockquote class="quote">
+          <p>No spark, no pull.</p>
+          <span class="attr">— Guild consensus</span>
+        </blockquote>
+
+        <div class="card-grid card-grid--two">
+          <div class="card">
+            <h3>Pull Strategy</h3>
+            <p>1 spark in Traces of Wind = <strong>200 pulls</strong> guaranteed, with a selector for the current UP character / summon. Stone sources: Guild War (~1 spark) + clearing all four towers (~1 spark+) + dailies. <strong>Always keep at least 1 spark (200 pulls) on hand</strong>, and spend on key banners (Nian Beast, limited characters) — don't pull on every banner.</p>
+          </div>
+          <div class="card">
+            <h3>Branch Rules</h3>
+            <p><strong>Branches are the scarcest resource in the game</strong>, far more precious than steel. Use them only to uncap core monsters / summons (Primal, Nian Beast, etc.).</p>
+          </div>
+          <div class="card">
+            <h3>Gold Moon Rules</h3>
+            <p>Gold Moons are non-renewable (extremely hard to renew). <strong>Their only use: Oil Weapons</strong> (100 Gold Moons = 1 Oil Weapon). Don't spend them on steel, Black Steel, or any other material.</p>
+          </div>
+          <div class="card">
+            <h3>Black Steel Usage</h3>
+            <p>Black Steel is about as rare as Gold Bricks but harder to get. Use it only on LM weapons you're sure to use long-term. <strong>Concentrate on one element</strong>; if you don't have enough, don't spread it evenly across elements.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 -->
+      <section id="roadmap">
+        <header class="section-head">
+          <p class="eyebrow"><span>13</span><span class="label">ROADMAP · GROWTH PATH</span></p>
+          <h2>Growth Roadmap<a class="heading-anchor" href="#roadmap" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="card">
+          <p>The beginner path and stage goals are actually simple. Since the latest update, the big changes to Gold Hunting have made Sacred Gold Ingots much harder to obtain. So new players should just clear the main story and farm the Zoo, build a Zoo grid, then move on to Magna. After finishing Magna, slowly accumulate resources and build the Primal grid you like — even a Supreme grid. There are no rules you must follow in a progression game; if you just want to look at cute character art, nobody will complain. Play at your own pace.</p>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <span class="phase">Stage 01 · Start</span>
+            <h4>Main Story &amp; Zoo</h4>
+            <p>Clear the main story, farm the Zoo, and build your first Zoo grid.</p>
+          </li>
+          <li>
+            <span class="phase">Stage 02 · Advance</span>
+            <h4>Magna Complete</h4>
+            <p>Use the Zoo grid to farm Magna and complete a Magna grid.</p>
+          </li>
+          <li>
+            <span class="phase">Stage 03 · Build Up</span>
+            <h4>Stockpile Resources</h4>
+            <p>After Magna, slowly accumulate resources and wait for key banners and uncap materials.</p>
+          </li>
+          <li>
+            <span class="phase">Stage 04 · Freedom</span>
+            <h4>Primal / Supreme</h4>
+            <p>Build the Primal or even Supreme grid you like. There are no mandatory rules — play however you enjoy.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 14 -->
+      <section id="thanks">
+        <header class="section-head">
+          <p class="eyebrow"><span>14</span><span class="label">CREDITS · THANK YOU</span></p>
+          <h2>Credits<a class="heading-anchor" href="#thanks" data-anchor aria-label="Copy link to this chapter" title="Copy link to this chapter"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></h2>
+        </header>
+
+        <div class="card">
+          <p>Thanks to every player and community member who contributed to this Wiki. Guild discussions, guide sharing, and newbie Q&amp;A are the most important sources for this article — it is an honor for Hengji to have your continued support.</p>
+          <p>This Wiki was independently written by <strong>Mo Ran Qianqiu (墨染千秋)</strong>, from China, drawing on community guides, guild feedback, and the old Wiki by <strong>Luo Ying Ruo Piao Xue (落樱若飘雪)</strong>.</p>
+          <p>For corrections, contact me on QQ: <strong>1114054972</strong> and explain your purpose. GitHub: <a href="https://github.com/Purple-Fog" target="_blank" rel="noopener noreferrer">Purple-Fog</a>. GitHub is my only account on international platforms; any other account claiming to be me is an impostor.</p>
+          <p>If reposting, please credit the source.</p>
+        </div>
+
+        <div class="note note--info">
+          <span class="note-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+          <div class="note-body">This is an unofficial fan Wiki based on the <strong>October 2026</strong> version. Game versions and guide environments keep changing — please combine it with the latest community information and judge for yourself.</div>
+        </div>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#begin" aria-label="Back to top">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></span>
+        <span class="brand-text"><strong>Traces of Wind</strong><em>Starter Wiki</em></span>
+      </a>
+      <p>An onboarding roadmap for newcomers. May the wind shave a few detours off your journey.</p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <span>Chapters</span>
+        <a href="#what">What Is the Game?</a>
+        <a href="#grid">Weapon Grid</a>
+        <a href="#guildwar">Guild War Guide</a>
+        <a href="#roadmap">Growth Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <span>Quick Reference</span>
+        <a href="#terms">Slang Glossary</a>
+        <a href="#resource">Key Resources</a>
+        <a href="#imprint">Imprint System</a>
+        <a href="#gem">Gem System</a>
+      </div>
+      <div class="footer-col">
+        <span>About</span>
+        <a href="#thanks">Credits &amp; Contact</a>
+        <a href="#begin">Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Traces of Wind Beginner Wiki · Written by Mo Ran Qianqiu · Unofficial fan site</span>
+    <span>Corrections / reposts: QQ 1114054972</span>
+  </div>
+</footer>
+
+<!-- ===== Utilities ===== -->
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 46 46" aria-hidden="true">
+    <circle class="ring-bg" cx="23" cy="23" r="20"/>
+    <circle class="ring-fg" id="backTopRing" cx="23" cy="23" r="20"/>
+  </svg>
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="drawer" aria-label="Mobile table of contents" aria-hidden="true">
+  <div class="drawer-head">
+    <a class="brand" href="#begin">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg></span>
+      <span class="brand-text"><strong>Traces of Wind</strong><em>Starter Wiki</em></span>
+    </a>
+    <button class="icon-btn" id="drawerClose" type="button" aria-label="Close table of contents">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+
+  <nav class="toc">
+    <a href="#begin" data-toc><span class="num">00</span><span>Home</span></a>
+    <a href="#what" data-toc><span class="num">01</span><span>What Is the Game?</span></a>
+    <a href="#terms" data-toc><span class="num">02</span><span>Slang Glossary</span></a>
+    <a href="#grid" data-toc><span class="num">03</span><span>Weapon Grid</span></a>
+    <a href="#summon" data-toc><span class="num">04</span><span>Monsters / Summons</span></a>
+    <a href="#start" data-toc><span class="num">05</span><span>Starting Element</span></a>
+    <a href="#resource" data-toc><span class="num">06</span><span>Key Resources</span></a>
+    <a href="#imprint" data-toc><span class="num">07</span><span>Imprints</span></a>
+    <a href="#gem" data-toc><span class="num">08</span><span>Gems</span></a>
+    <a href="#daily" data-toc><span class="num">09</span><span>Daily Routine</span></a>
+    <a href="#guildwar" data-toc><span class="num">10</span><span>Guild War</span></a>
+    <a href="#endgame" data-toc><span class="num">11</span><span>Endgame &amp; Tower</span></a>
+    <a href="#pay" data-toc><span class="num">12</span><span>Spending</span></a>
+    <a href="#roadmap" data-toc><span class="num">13</span><span>Roadmap</span></a>
+    <a href="#thanks" data-toc><span class="num">14</span><span>Credits</span></a>
+  </nav>
+
+  <div class="drawer-foot">
+    Updated 2026-10-12<br>
+    Read time <span id="readTimeDrawer">~12 min</span>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/main-en.js" defer></script>
+</body>
+</html>
